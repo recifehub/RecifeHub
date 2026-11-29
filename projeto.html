@@ -91,8 +91,8 @@
 
         <div class="form-field">
           <label for="project-photo">Foto do projeto</label>
-          <input id="project-photo" name="photo" type="file" accept="image/*" required>
-          <small>Escolha uma imagem para aparecer no cartão do projeto na página principal. Tamanho máximo: 2 MB.</small>
+          <input id="project-photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp">
+          <small id="project-photo-help">Envie PNG, JPEG ou WebP para aparecer no cartão do projeto. Tamanho máximo: 2 MB.</small>
           <img id="photo-preview" class="photo-preview" alt="Prévia da foto selecionada" hidden>
         </div>
 
@@ -144,7 +144,12 @@
         </div>
 
         <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
-        <button class="project-submit-btn" type="submit">Publicar projeto →</button>
+        <div class="project-form-actions">
+          <button class="project-submit-btn" type="submit">Publicar projeto →</button>
+          <button id="delete-project-button" class="project-delete-btn" type="button" hidden>
+            Excluir projeto
+          </button>
+        </div>
       </form>
 
       <a class="project-back-link" href="index.html">← Voltar para a página inicial</a>
@@ -168,23 +173,34 @@
     const formMessage = document.getElementById("form-message");
     const accessMessage = document.getElementById("project-access-message");
     const submitButton = projectForm.querySelector('button[type="submit"]');
+    const deleteButton = document.getElementById("delete-project-button");
     const maxPhotoSize = 2 * 1024 * 1024;
+    const acceptedPhotoTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
     const apiUrl = "https://recifehub-jk11.onrender.com";
+    const editingProjectId = new URLSearchParams(window.location.search).get("editar");
+    const isEditing = editingProjectId !== null;
     let isSubmitting = false;
+    let editingProject = null;
 
     function finishSubmission() {
       isSubmitting = false;
       submitButton.disabled = false;
     }
 
+    function loginUrl() {
+      const params = new URLSearchParams({ redirect: "projeto.html" });
+      if (isEditing) params.set("editar", editingProjectId);
+      return `login.html?${params.toString()}`;
+    }
+
     function redirecionarParaLogin() {
-      window.location.href = "login.html?redirect=projeto.html";
+      window.location.href = loginUrl();
     }
 
     function exibirErroDeAcesso(message) {
       accessMessage.textContent = `${message} `;
       const loginLink = document.createElement("a");
-      loginLink.href = "login.html?redirect=projeto.html";
+      loginLink.href = loginUrl();
       loginLink.textContent = "Entrar";
       accessMessage.append(loginLink, ".");
       accessMessage.hidden = false;
@@ -211,15 +227,62 @@
         return false;
       }
 
-      return true;
+      return session.usuario;
     }
 
     verificarSessao()
-      .then((authenticated) => {
-        if (authenticated) {
-          projectForm.hidden = false;
-          accessMessage.hidden = true;
+      .then(async (user) => {
+        if (!user) return;
+
+        if (isEditing) {
+          try {
+            const response = await fetch(`${apiUrl}/api/projetos/${encodeURIComponent(editingProjectId)}`);
+            if (!response.ok) {
+              const result = await response.json();
+              throw new Error(result.erro || `Falha ao carregar o projeto (HTTP ${response.status}).`);
+            }
+            const result = await response.json();
+            editingProject = result.projeto;
+          } catch (error) {
+            console.error("Não foi possível carregar o projeto para edição.", error);
+            accessMessage.textContent = error.message || "Não foi possível carregar os dados deste projeto.";
+            accessMessage.hidden = false;
+            return;
+          }
+
+          if (!editingProject || String(editingProject.ownerId) !== String(user.id)) {
+            accessMessage.textContent = "Este projeto não existe ou não pertence à sua conta.";
+            accessMessage.hidden = false;
+            return;
+          }
+
+          document.title = "Editar projeto - RecifeHub";
+          document.getElementById("form-title").textContent = "Editar projeto";
+          document.querySelector(".project-form-heading p").textContent =
+            "Atualize as informações da sua iniciativa.";
+          document.getElementById("project-photo-help").textContent =
+            "Selecione PNG, JPEG ou WebP para substituir a imagem atual. Se não escolher uma, a imagem existente será mantida. Tamanho máximo: 2 MB.";
+          submitButton.textContent = "Salvar alterações →";
+          deleteButton.hidden = false;
+          projectForm.elements.name.value = editingProject.name || "";
+          projectForm.elements.description.value = editingProject.description || "";
+          projectForm.elements.area.value = editingProject.area || "";
+          projectForm.elements.status.value = editingProject.status || "Fase Inicial";
+          projectForm.elements.participants.value = editingProject.participants || "";
+          projectForm.elements.contactEmail.value = editingProject.contactEmail || "";
+          projectForm.elements.contactGithub.value = editingProject.contactGithub || "";
+          projectForm.elements.contactLinkedin.value = editingProject.contactLinkedin || "";
+          projectForm.elements.organization.value = editingProject.organization || "";
+          projectForm.elements.city.value = editingProject.city || "";
+          projectForm.elements.state.value = editingProject.state || "";
+          if (editingProject.photo) {
+            photoPreview.src = editingProject.photo;
+            photoPreview.hidden = false;
+          }
         }
+
+        projectForm.hidden = false;
+        accessMessage.hidden = true;
       })
       .catch((error) => {
         console.error("Não foi possível confirmar a sessão do usuário.", error);
@@ -235,9 +298,9 @@
       formMessage.textContent = "";
 
       if (!photo) return;
-      if (!photo.type.startsWith("image/")) {
+      if (!acceptedPhotoTypes.has(photo.type)) {
         photoInput.value = "";
-        formMessage.textContent = "Selecione um arquivo de imagem válido.";
+        formMessage.textContent = "Selecione uma imagem PNG, JPEG ou WebP.";
         return;
       }
       if (photo.size > maxPhotoSize) {
@@ -265,8 +328,13 @@
       formMessage.textContent = "";
 
       const photo = photoInput.files[0];
-      if (!photo || photo.size > maxPhotoSize || !photo.type.startsWith("image/")) {
-        formMessage.textContent = "Escolha uma imagem válida de até 2 MB.";
+      if (photo && (photo.size > maxPhotoSize || !acceptedPhotoTypes.has(photo.type))) {
+        formMessage.textContent = "Escolha uma imagem PNG, JPEG ou WebP de até 2 MB.";
+        finishSubmission();
+        return;
+      }
+      if (!photo && !isEditing) {
+        formMessage.textContent = "Escolha uma imagem PNG, JPEG ou WebP de até 2 MB.";
         finishSubmission();
         return;
       }
@@ -281,12 +349,9 @@
         return;
       }
 
+      let user;
       try {
-        const authenticated = await verificarSessao();
-        if (!authenticated) {
-          finishSubmission();
-          return;
-        }
+        user = await verificarSessao();
       } catch (error) {
         console.error("Não foi possível confirmar a sessão antes de publicar.", error);
         projectForm.hidden = true;
@@ -296,9 +361,19 @@
         finishSubmission();
         return;
       }
+      if (!user) {
+        finishSubmission();
+        return;
+      }
+      if (isEditing && String(editingProject.ownerId) !== String(user.id)) {
+        projectForm.hidden = true;
+        accessMessage.textContent = "Este projeto não pertence à sua conta.";
+        accessMessage.hidden = false;
+        finishSubmission();
+        return;
+      }
 
-      const reader = new FileReader();
-      reader.addEventListener("load", () => {
+      async function saveProject(photoData) {
         const formData = new FormData(projectForm);
         const project = {
           name: formData.get("name").trim(),
@@ -308,7 +383,7 @@
           contactEmail,
           contactGithub,
           contactLinkedin,
-          photo: reader.result,
+          photo: photoData,
           participants: formData.get("participants").trim(),
           organization: formData.get("organization").trim(),
           city: formData.get("city").trim(),
@@ -316,21 +391,89 @@
         };
 
         try {
-          const projects = JSON.parse(localStorage.getItem("recifehub-projetos") || "[]");
-          projects.unshift(project);
-          localStorage.setItem("recifehub-projetos", JSON.stringify(projects));
-          window.location.href = "index.html#projetos";
+          const response = await fetch(
+            isEditing
+              ? `${apiUrl}/api/projetos/${encodeURIComponent(editingProjectId)}`
+              : `${apiUrl}/api/projetos`,
+            {
+              method: isEditing ? "PUT" : "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify(project)
+            }
+          );
+          const result = await response.json();
+          if (!response.ok) {
+            if (response.status === 401) {
+              redirecionarParaLogin();
+              return;
+            }
+            throw new Error(result.erro || `Falha ao salvar o projeto (HTTP ${response.status}).`);
+          }
+
+          window.location.href =
+            `detalhesprojeto.html?projeto=${encodeURIComponent(result.projeto.id)}`;
         } catch (error) {
-          console.error("Não foi possível salvar o projeto neste navegador.", error);
-          formMessage.textContent = "Não foi possível salvar o projeto. Libere espaço no navegador e tente novamente.";
+          console.error("Não foi possível salvar o projeto no servidor.", error);
+          formMessage.textContent = error.message || "Não foi possível salvar o projeto. Tente novamente.";
           finishSubmission();
         }
-      });
+      }
+
+      if (!photo) {
+        saveProject(editingProject.photo);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.addEventListener("load", () => saveProject(reader.result));
       reader.addEventListener("error", () => {
         formMessage.textContent = "Não foi possível ler a imagem. Tente outro arquivo.";
         finishSubmission();
       });
       reader.readAsDataURL(photo);
+    });
+
+    deleteButton.addEventListener("click", async () => {
+      if (!isEditing || isSubmitting || !editingProject) return;
+      if (!window.confirm(`Tem certeza de que deseja excluir o projeto "${editingProject.name}"? Esta ação não pode ser desfeita.`)) {
+        return;
+      }
+
+      isSubmitting = true;
+      submitButton.disabled = true;
+      deleteButton.disabled = true;
+      formMessage.textContent = "";
+
+      try {
+        const user = await verificarSessao();
+        if (!user || String(editingProject.ownerId) !== String(user.id)) {
+          projectForm.hidden = true;
+          accessMessage.textContent = "Este projeto não pertence à sua conta.";
+          accessMessage.hidden = false;
+          return;
+        }
+
+        const response = await fetch(
+          `${apiUrl}/api/projetos/${encodeURIComponent(editingProjectId)}`,
+          { method: "DELETE", credentials: "include" }
+        );
+        const result = await response.json();
+        if (!response.ok) {
+          if (response.status === 401) {
+            redirecionarParaLogin();
+            return;
+          }
+          throw new Error(result.erro || `Falha ao excluir o projeto (HTTP ${response.status}).`);
+        }
+        window.location.href = "index.html#projetos";
+      } catch (error) {
+        console.error("Não foi possível excluir o projeto.", error);
+        formMessage.textContent = error.message || "Não foi possível excluir o projeto. Tente novamente.";
+      } finally {
+        finishSubmission();
+        deleteButton.disabled = false;
+      }
     });
   </script>
 </body>

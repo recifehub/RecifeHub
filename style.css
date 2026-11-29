@@ -747,6 +747,42 @@
       filter: brightness(.94);
     }
 
+    .project-form-actions {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .project-form-actions .project-submit-btn {
+      flex: 1;
+    }
+
+    .project-delete-btn {
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid #b8323c;
+      border-radius: 7px;
+      background: white;
+      color: #a4262c;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .project-delete-btn:hover {
+      background: #fff1f1;
+    }
+
+    .project-delete-btn:focus-visible {
+      outline: 2px solid #b8323c;
+      outline-offset: 2px;
+    }
+
+    .project-delete-btn[hidden] {
+      display: none;
+    }
+
     .project-back-link {
       display: block;
       width: fit-content;
@@ -840,6 +876,26 @@
       color: #087c75;
       font-size: 12px;
       font-weight: 700;
+    }
+
+    .project-detail-actions {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: flex-end;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-detail-edit {
+      color: #008f88;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .project-detail-edit[hidden] {
+      display: none;
     }
 
     .project-detail-description,
@@ -1535,6 +1591,10 @@
 
       .project-detail-content {
         padding: 25px 22px;
+      }
+
+      .project-detail-title-row {
+        gap: 12px;
       }
 
       .project-card {

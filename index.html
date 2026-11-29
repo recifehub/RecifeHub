@@ -144,6 +144,9 @@
         <p id="project-empty-state" class="project-empty-state" hidden>
           Nenhum projeto corresponde aos filtros selecionados.
         </p>
+        <p id="project-load-error" class="project-empty-state" role="alert" hidden>
+          Não foi possível carregar os projetos publicados. Tente novamente mais tarde.
+        </p>
       </section>
 
       <aside>
@@ -228,6 +231,8 @@
     const projectSearch = document.getElementById("project-search");
     const statusFilter = document.getElementById("status-filter");
     const emptyState = document.getElementById("project-empty-state");
+    const loadError = document.getElementById("project-load-error");
+    const apiUrl = "https://recifehub-jk11.onrender.com";
     const knowledgeAreas = [
       "Tecnologia e Inovação",
       "Educação",
@@ -272,67 +277,79 @@
     areaFilter.addEventListener("change", aplicarFiltrosProjetos);
     statusFilter.addEventListener("change", aplicarFiltrosProjetos);
 
-    try {
-      const projects = JSON.parse(localStorage.getItem("recifehub-projetos") || "[]");
-
-      projects.forEach((project, index) => {
-        const card = document.createElement("article");
-        card.className = "project-card submitted-project-card";
-        card.dataset.area = project.area || "Outros";
-        card.dataset.status = project.status || "Fase Inicial";
-
-        const image = document.createElement("div");
-        image.className = "project-image";
-        const photo = document.createElement("img");
-        photo.src = project.photo;
-        photo.alt = `Imagem do projeto ${project.name}`;
-        image.append(photo);
-
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = project.area || "Novo projeto";
-        image.append(tag);
-
-        const body = document.createElement("div");
-        body.className = "project-body";
-
-        const title = document.createElement("h3");
-        title.textContent = project.name;
-        body.append(title);
-
-        const description = document.createElement("p");
-        description.textContent = project.description;
-        body.append(description);
-
-        const details = document.createElement("div");
-        details.className = "project-info";
-        if (project.organization) {
-          const organization = document.createElement("div");
-          organization.textContent = project.organization;
-          details.append(organization);
+    async function carregarProjetosPublicados() {
+      try {
+        const response = await fetch(`${apiUrl}/api/projetos`);
+        if (!response.ok) {
+          throw new Error(`Falha ao carregar os projetos (HTTP ${response.status}).`);
+        }
+        const result = await response.json();
+        if (!Array.isArray(result.projetos)) {
+          throw new TypeError("A resposta da API não contém uma lista de projetos.");
         }
 
-        const location = document.createElement("div");
-        location.textContent = `${project.city} - ${project.state}`;
-        details.append(location);
+        result.projetos.forEach((project) => {
+          const card = document.createElement("article");
+          card.className = "project-card submitted-project-card";
+          card.dataset.area = project.area || "Outros";
+          card.dataset.status = project.status || "Fase Inicial";
 
-        const participants = document.createElement("div");
-        participants.textContent = `Participantes: ${project.participants}`;
-        details.append(participants);
-        body.append(details);
+          const image = document.createElement("div");
+          image.className = "project-image";
+          const photo = document.createElement("img");
+          photo.src = project.photo;
+          photo.alt = `Imagem do projeto ${project.name}`;
+          image.append(photo);
 
-        card.append(image, body);
-        const detailsLink = document.createElement("a");
-        detailsLink.className = "project-card-link";
-        detailsLink.href = `detalhesprojeto.html?projeto=${index}`;
-        detailsLink.setAttribute("aria-label", `Ver detalhes do projeto ${project.name}`);
-        card.append(detailsLink);
-        submittedProjects.append(card);
-      });
-      aplicarFiltrosProjetos();
-    } catch (error) {
-      console.error("Não foi possível carregar os projetos cadastrados.", error);
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = project.area || "Novo projeto";
+          image.append(tag);
+
+          const body = document.createElement("div");
+          body.className = "project-body";
+
+          const title = document.createElement("h3");
+          title.textContent = project.name;
+          body.append(title);
+
+          const description = document.createElement("p");
+          description.textContent = project.description;
+          body.append(description);
+
+          const details = document.createElement("div");
+          details.className = "project-info";
+          if (project.organization) {
+            const organization = document.createElement("div");
+            organization.textContent = project.organization;
+            details.append(organization);
+          }
+
+          const location = document.createElement("div");
+          location.textContent = `${project.city} - ${project.state}`;
+          details.append(location);
+
+          const participants = document.createElement("div");
+          participants.textContent = `Participantes: ${project.participants}`;
+          details.append(participants);
+          body.append(details);
+
+          card.append(image, body);
+          const detailsLink = document.createElement("a");
+          detailsLink.className = "project-card-link";
+          detailsLink.href = `detalhesprojeto.html?projeto=${encodeURIComponent(project.id)}`;
+          detailsLink.setAttribute("aria-label", `Ver detalhes do projeto ${project.name}`);
+          card.append(detailsLink);
+          submittedProjects.append(card);
+        });
+        aplicarFiltrosProjetos();
+      } catch (error) {
+        console.error("Não foi possível carregar os projetos publicados.", error);
+        loadError.hidden = false;
+      }
     }
+
+    carregarProjetosPublicados();
   </script>
 </body>
 </html>
