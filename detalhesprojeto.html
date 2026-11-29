@@ -49,7 +49,10 @@
             <p class="project-detail-eyebrow">Projeto RecifeHub</p>
             <h2 id="detail-name"></h2>
           </div>
-          <span id="detail-status" class="project-status"></span>
+          <div class="project-detail-actions">
+            <span id="detail-status" class="project-status"></span>
+            <a id="edit-project-link" class="project-detail-edit" href="#" hidden>Editar projeto</a>
+          </div>
         </div>
         <section class="project-detail-description">
           <h3>Sobre o projeto</h3>
@@ -122,25 +125,26 @@
     const projectDetail = document.getElementById("project-detail");
     const errorMessage = document.getElementById("project-detail-error");
     const projectId = new URLSearchParams(window.location.search).get("projeto");
-    let project;
+    const apiUrl = "https://recifehub-jk11.onrender.com";
 
-    try {
+    async function carregarDetalhesProjeto() {
+      let project;
       if (projectId === "featured") {
         project = featuredProject;
       } else if (projectId !== null && /^\d+$/.test(projectId)) {
-        const projects = JSON.parse(localStorage.getItem("recifehub-projetos") || "[]");
-        if (!Array.isArray(projects)) {
-          throw new TypeError("Os projetos salvos precisam estar em uma lista.");
+        const response = await fetch(`${apiUrl}/api/projetos/${encodeURIComponent(projectId)}`);
+        if (!response.ok) {
+          throw new Error(`Falha ao carregar o projeto (HTTP ${response.status}).`);
         }
-        project = projects[Number(projectId)];
+        const result = await response.json();
+        project = result.projeto;
       }
-    } catch (error) {
-      console.error("Não foi possível carregar os dados do projeto.", error);
-    }
 
-    if (!project || typeof project !== "object") {
-      errorMessage.hidden = false;
-    } else {
+      if (!project || typeof project !== "object") {
+        errorMessage.hidden = false;
+        return;
+      }
+
       const textValue = (value) => typeof value === "string" ? value.trim() : "";
       const setDetail = (id, value, rowId) => {
         const displayValue = textValue(value);
@@ -151,6 +155,28 @@
       };
 
       document.title = `${textValue(project.name) || "Detalhes do projeto"} - RecifeHub`;
+      if (project.id && project.ownerId !== undefined) {
+        fetch("https://recifehub-jk11.onrender.com/api/sessao", {
+          method: "GET",
+          credentials: "include"
+        })
+          .then(async (response) => {
+            if (response.status === 401) return;
+            if (!response.ok) {
+              throw new Error(`Falha ao verificar a sessão (HTTP ${response.status}).`);
+            }
+            const session = await response.json();
+            if (session.autenticado
+              && String(session.usuario.id) === String(project.ownerId)) {
+              const editLink = document.getElementById("edit-project-link");
+              editLink.href = `projeto.html?editar=${encodeURIComponent(project.id)}`;
+              editLink.hidden = false;
+            }
+          })
+          .catch((error) => {
+            console.error("Não foi possível verificar a permissão para editar o projeto.", error);
+          });
+      }
       document.getElementById("detail-name").textContent = textValue(project.name) || "Projeto sem nome";
       document.getElementById("detail-description").textContent =
         textValue(project.description) || "Nenhuma descrição foi informada.";
@@ -249,6 +275,11 @@
       );
       projectDetail.hidden = false;
     }
+
+    carregarDetalhesProjeto().catch((error) => {
+      console.error("Não foi possível carregar os dados do projeto.", error);
+      errorMessage.hidden = false;
+    });
   </script>
 </body>
 </html>

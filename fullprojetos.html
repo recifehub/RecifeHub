@@ -89,7 +89,7 @@
         </div>
         <p id="project-count" class="project-count" aria-live="polite"></p>
         <p id="project-load-error" class="project-empty-state" role="alert" hidden>
-          Não foi possível carregar os projetos salvos neste navegador.
+          Não foi possível carregar os projetos publicados no servidor.
         </p>
         <div id="all-project-cards" class="project-cards" aria-live="polite"></div>
         <p id="project-empty-state" class="project-empty-state" hidden>
@@ -147,6 +147,7 @@
     const countLabel = document.getElementById("project-count");
     const emptyState = document.getElementById("project-empty-state");
     const loadError = document.getElementById("project-load-error");
+    const apiUrl = "https://recifehub-jk11.onrender.com";
     const projects = [{
       name: "Monitoramento da qualidade da água no Rio Capibaribe",
       description: "Projeto de pesquisa que avalia os impactos da poluição na qualidade da água e propõe soluções sustentáveis para o rio.",
@@ -160,24 +161,14 @@
       photo: ""
     }];
 
-    let hasStorageError = false;
-    try {
-      const savedProjects = JSON.parse(localStorage.getItem("recifehub-projetos") || "[]");
-      if (!Array.isArray(savedProjects)) {
-        throw new TypeError("Os projetos salvos precisam estar em uma lista.");
-      }
-      savedProjects.forEach((project) => {
-        if (project && typeof project === "object") projects.push(project);
-      });
-    } catch (error) {
-      console.error("Não foi possível carregar os projetos salvos.", error);
-      hasStorageError = true;
-    }
-
     const textValue = (value) => typeof value === "string" ? value : "";
     const addOptions = (select, values) => {
+      const currentOptions = new Set(
+        [...select.options].map((option) => option.value.toLocaleLowerCase("pt-BR"))
+      );
       [...new Set(values.map((value) => textValue(value).trim()).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, "pt-BR"))
+        .filter((value) => !currentOptions.has(value.toLocaleLowerCase("pt-BR")))
         .forEach((value) => {
           const option = document.createElement("option");
           option.value = value.toLocaleLowerCase("pt-BR");
@@ -278,12 +269,11 @@
         }
         body.append(details);
         card.append(image, body);
-        const projectIndex = projects.indexOf(project) - 1;
         const detailsLink = document.createElement("a");
         detailsLink.className = "project-card-link";
-        detailsLink.href = projectIndex < 0
+        detailsLink.href = project.id === undefined
           ? "detalhesprojeto.html?projeto=featured"
-          : `detalhesprojeto.html?projeto=${projectIndex}`;
+          : `detalhesprojeto.html?projeto=${encodeURIComponent(project.id)}`;
         detailsLink.setAttribute("aria-label", `Ver detalhes do projeto ${textValue(project.name)}`);
         card.append(detailsLink);
         projectCards.append(card);
@@ -310,7 +300,30 @@
     const selectedCategory = new URLSearchParams(window.location.search).get("categoria");
     if (selectedCategory) searchInput.value = selectedCategory;
     renderProjects();
-    loadError.hidden = !hasStorageError;
+
+    async function carregarProjetosPublicados() {
+      try {
+        const response = await fetch(`${apiUrl}/api/projetos`);
+        if (!response.ok) {
+          throw new Error(`Falha ao carregar os projetos (HTTP ${response.status}).`);
+        }
+        const result = await response.json();
+        if (!Array.isArray(result.projetos)) {
+          throw new TypeError("A resposta da API não contém uma lista de projetos.");
+        }
+        projects.push(...result.projetos);
+        addOptions(cityFilter, projects.map((project) => project.city));
+        addOptions(stateFilter, projects.map((project) => project.state));
+        addOptions(areaFilter, projects.map((project) => project.area));
+        renderProjects();
+      } catch (error) {
+        console.error("Não foi possível carregar os projetos publicados.", error);
+        loadError.textContent = "Não foi possível carregar os projetos publicados. Tente novamente mais tarde.";
+        loadError.hidden = false;
+      }
+    }
+
+    carregarProjetosPublicados();
   </script>
 </body>
 </html>

@@ -221,9 +221,15 @@
   </div>
 
   <script>
-const redirectToProject = new URLSearchParams(window.location.search).get("redirect") === "projeto.html";
+const loginParams = new URLSearchParams(window.location.search);
+const redirectToProject = loginParams.get("redirect") === "projeto.html";
+const projectIdToEdit = loginParams.get("editar");
 if (redirectToProject) {
     document.getElementById("login-redirect-notice").hidden = false;
+    if (projectIdToEdit) {
+        document.getElementById("login-redirect-notice").textContent =
+            "Entre na sua conta para editar este projeto.";
+    }
 }
 
 async function entrar(event) {
@@ -256,7 +262,11 @@ async function entrar(event) {
         }
 
         alert("Bem-vindo, " + resultado.usuario.nome + "!");
-        window.location.href = redirectToProject ? "projeto.html" : "index.html";
+        const destination = new URL("projeto.html", window.location.href);
+        if (redirectToProject && projectIdToEdit) {
+            destination.searchParams.set("editar", projectIdToEdit);
+        }
+        window.location.href = redirectToProject ? destination.href : "index.html";
 
     } catch (erro) {
         console.error("Erro:", erro);
