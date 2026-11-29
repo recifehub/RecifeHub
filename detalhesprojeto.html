@@ -80,9 +80,12 @@
           </dl>
         </section>
         <div class="project-detail-contribute">
-          <a id="contribute-button" class="project-submit-btn" href="#project-contacts">
+          <button id="contribute-button" class="project-submit-btn" type="button">
             Contribuir para o projeto →
-          </a>
+          </button>
+          <p id="contribute-message" class="project-contact-empty" role="status" aria-live="polite" hidden>
+            Para contribuir com o projeto entre em contato com os envolvidos através das redes sociais ou e-mail.
+          </p>
         </div>
         <section id="project-contacts" class="project-contact-section" aria-labelledby="contact-title">
           <h3 id="contact-title">Entre em contato com os envolvidos</h3>
@@ -267,12 +270,11 @@
 
       const hasContacts = contactList.childElementCount > 0;
       document.getElementById("contact-empty").hidden = hasContacts;
-      document.getElementById("contribute-button").setAttribute(
-        "aria-label",
-        hasContacts
-          ? "Contribuir para o projeto e ver os contatos"
-          : "Ver informações de contato do projeto"
-      );
+      document.getElementById("contribute-button").addEventListener("click", () => {
+        const contributeMessage = document.getElementById("contribute-message");
+        contributeMessage.hidden = false;
+        contributeMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
       projectDetail.hidden = false;
     }
 
