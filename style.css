@@ -1264,6 +1264,139 @@
       border-top: 1px solid #e4e9ea;
     }
 
+    /* ===== CENTRAL DE AJUDA ===== */
+    .help-hero {
+      min-height: 225px;
+      grid-template-columns: 58% 42%;
+    }
+
+    .help-hero .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 46px;
+    }
+
+    .help-hero h1 {
+      margin-bottom: 10px;
+    }
+
+    .help-hero .hero-description {
+      margin-bottom: 0;
+    }
+
+    .help-main {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      padding: 38px 20px 50px;
+    }
+
+    .help-intro {
+      margin-bottom: 22px;
+    }
+
+    .help-section-label {
+      color: #008f88;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .help-intro h2,
+    .help-contact h2 {
+      margin: 7px 0 8px;
+      color: #29414c;
+      font-size: 25px;
+    }
+
+    .help-intro p,
+    .help-contact p {
+      color: #52666e;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .help-faq {
+      display: grid;
+      gap: 12px;
+    }
+
+    .help-item {
+      overflow: hidden;
+      border: 1px solid #e1e7e8;
+      border-radius: 9px;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+
+    .help-item summary {
+      position: relative;
+      padding: 18px 48px 18px 20px;
+      color: #29414c;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .help-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .help-item summary::after {
+      content: "+";
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      color: #008f88;
+      font-size: 22px;
+      font-weight: 400;
+      transform: translateY(-50%);
+    }
+
+    .help-item[open] summary::after {
+      content: "−";
+    }
+
+    .help-item summary:focus-visible {
+      outline: 2px solid #00aaa1;
+      outline-offset: -3px;
+    }
+
+    .help-item p {
+      padding: 0 20px 19px;
+      color: #52666e;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .help-item a {
+      color: #008f88;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .help-contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      margin-top: 28px;
+      padding: 24px 28px;
+      border-radius: 10px;
+      background: #e9fbf9;
+    }
+
+    .help-contact h2 {
+      font-size: 20px;
+    }
+
+    .help-contact .about-hero-link {
+      flex-shrink: 0;
+    }
+
     /* ===== RESPONSIVIDADE ===== */
     @media (max-width: 1100px) {
       header {
@@ -1348,6 +1481,20 @@
 
       .legal-hero .hero-content {
         padding: 30px 22px;
+      }
+
+      .help-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .help-hero .hero-content {
+        padding: 30px 22px;
+      }
+
+      .help-contact {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
       }
 
       .about-hero {
