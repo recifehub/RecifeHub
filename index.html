@@ -238,6 +238,9 @@
     const statusFilter = document.getElementById("status-filter");
     const emptyState = document.getElementById("project-empty-state");
     const loadError = document.getElementById("project-load-error");
+    const loginButton = document.getElementById("btn-login");
+    const registerButton = document.getElementById("btn-register");
+    const logoutButton = document.getElementById("btn-logout");
     const apiUrl = "https://recifehub-jk11.onrender.com";
     const knowledgeAreas = [
       "Tecnologia e Inovação",
@@ -282,6 +285,46 @@
     projectSearch.addEventListener("input", aplicarFiltrosProjetos);
     areaFilter.addEventListener("change", aplicarFiltrosProjetos);
     statusFilter.addEventListener("change", aplicarFiltrosProjetos);
+
+    async function atualizarEstadoAutenticacao() {
+      try {
+        const response = await fetch(`${apiUrl}/api/sessao`, {
+          credentials: "include"
+        });
+
+        if (response.status === 401) return;
+        if (!response.ok) {
+          throw new Error(`Falha ao verificar a sessão (HTTP ${response.status}).`);
+        }
+
+        const result = await response.json();
+        if (result.autenticado !== true) {
+          throw new TypeError("A resposta da API não informa se a sessão está autenticada.");
+        }
+
+        loginButton.hidden = true;
+        registerButton.hidden = true;
+        logoutButton.hidden = false;
+      } catch (error) {
+        console.error("Não foi possível verificar a sessão do usuário.", error);
+      }
+    }
+
+    async function sair() {
+      try {
+        const response = await fetch(`${apiUrl}/api/logout`, {
+          method: "POST",
+          credentials: "include"
+        });
+        if (!response.ok) {
+          throw new Error(`Falha ao encerrar a sessão (HTTP ${response.status}).`);
+        }
+        window.location.reload();
+      } catch (error) {
+        console.error("Não foi possível encerrar a sessão.", error);
+        alert("Não foi possível sair da sua conta. Tente novamente.");
+      }
+    }
 
     async function carregarProjetosPublicados() {
       try {
@@ -355,6 +398,7 @@
       }
     }
 
+    atualizarEstadoAutenticacao();
     carregarProjetosPublicados();
   </script>
 </body>
