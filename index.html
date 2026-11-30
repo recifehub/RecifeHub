@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RecifeHub</title>
+  <link rel="shortcut icon" type="image/x-icon" href="imagens/icon.png">
   <link rel="stylesheet" href="style.css">
   <script>
     function irParaLogin() {
@@ -41,14 +42,19 @@
       <div class="search-wrap">
         <input class="search-mini" type="search" aria-label="Pesquisar">
       </div>
-      <button class="btn btn-login" onclick="window.location.href='login.html'">
-    Entrar
+      <button id="btn-login" class="btn btn-login" onclick="window.location.href='login.html'">
+  Entrar
 </button>
 
-<button class="btn btn-register" onclick="window.location.href='cadastro.html'">
-    Cadastrar
+<button id="btn-register" class="btn btn-register" onclick="window.location.href='cadastro.html'">
+  Cadastrar
+</button>
+
+<button id="btn-logout" class="btn btn-login" onclick="sair()" hidden>
+  Sair
 </button>
     </div>
+
   </header>
 
   <section class="hero">
