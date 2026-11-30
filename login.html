@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrar - RecifeHub</title>
+  <link rel="shortcut icon" type="image/x-icon" href="imagens/icon.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -266,7 +267,7 @@ async function entrar(event) {
         if (redirectToProject && projectIdToEdit) {
             destination.searchParams.set("editar", projectIdToEdit);
         }
-        window.location.href = redirectToProject ? destination.href : "index.html";
+        window.location.href = redirectToProject ? destination.href : "logado.html";
 
     } catch (erro) {
         console.error("Erro:", erro);
