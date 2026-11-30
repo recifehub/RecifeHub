@@ -267,7 +267,7 @@ async function entrar(event) {
         if (redirectToProject && projectIdToEdit) {
             destination.searchParams.set("editar", projectIdToEdit);
         }
-        window.location.href = redirectToProject ? destination.href : "logado.html";
+        window.location.href = redirectToProject ? destination.href : "Logado.html";
 
     } catch (erro) {
         console.error("Erro:", erro);
