@@ -6,8 +6,250 @@
   <title>Cadastrar projeto - RecifeHub</title>
   <link rel="shortcut icon" type="image/x-icon" href="imagens/icon.png">
   <link rel="stylesheet" href="style.css">
+  
+  <style>
+    :root {
+      --dark: #04151F;
+      --cyan: #19eee2;
+      --cyan-hover: #14d4c9;
+      --cyan-light: #b9f8f5;
+      --gray: #718087;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --bg: #f1f5f9;
+      --transition: 0.25s ease;
+    }
+
+    body {
+      background-color: var(--bg);
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      color: #1f333d;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* ===== CABEÇALHO ===== */
+    header {
+      height: 72px;
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      gap: 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo { 
+      height: 50px; 
+      width: auto; 
+      object-fit: contain; 
+    }
+
+    .nav { display: flex; gap: 30px; font-weight: 700; font-size: 14px; }
+    .nav a { color: #a1b0b6; padding-bottom: 4px; border-bottom: 2px solid transparent; text-decoration: none; transition: 0.2s; }
+    .nav a:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 15px; }
+    
+    .search-mini {
+      width: 200px; height: 38px; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+      padding: 0 15px; color: white; outline: none;
+    }
+
+    .btn { height: 38px; padding: 0 24px; border-radius: 20px; font-weight: bold; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s; }
+    .btn-login { border: 2px solid var(--cyan); color: var(--cyan); background: transparent; }
+    .btn-login:hover { background: rgba(25, 238, 226, 0.1); }
+    .btn-register { background: var(--cyan); color: var(--dark); border: 2px solid var(--cyan); }
+    .btn-register:hover { background: var(--cyan-hover); }
+
+    .profile-pic {
+      width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--cyan);
+      object-fit: cover; cursor: pointer; display: none; transition: 0.2s;
+    }
+    .profile-pic:hover { transform: scale(1.05); box-shadow: 0 0 10px rgba(25, 238, 226, 0.5); }
+
+    /* ===== BANNER SUPERIOR (HERO) ===== */
+    .project-hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #092b38 100%);
+      padding: 60px 40px;
+      text-align: center;
+      border-bottom: 3px solid var(--cyan);
+      display: block;
+    }
+
+    .project-hero .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .project-hero h1 {
+      font-size: 38px;
+      color: white;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .project-hero h1 span { color: var(--cyan); }
+
+    .project-hero .hero-description {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .hero-photo { display: none; }
+
+    /* ===== FORMULÁRIO (CARD) ===== */
+    .project-form-main {
+      flex: 1;
+      padding: 40px 20px 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .project-form-card {
+      width: 100%;
+      max-width: 850px; 
+      background: var(--white);
+      border-radius: 16px;
+      padding: 50px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .project-form-heading { margin-bottom: 30px; }
+    .project-form-heading h2 { font-size: 28px; color: var(--dark); margin-bottom: 8px; font-weight: 800; }
+    .project-form-heading p { color: var(--gray); font-size: 15px; margin: 0; }
+
+    .project-access-message {
+      background: #fffbeb; color: #92400e; padding: 20px; border-radius: 8px;
+      font-size: 14px; margin-bottom: 25px; border-left: 4px solid #f59e0b;
+      line-height: 1.5;
+    }
+    .project-access-message a { color: #92400e; font-weight: bold; text-decoration: underline; }
+
+    /* Inputs */
+    .form-field { margin-bottom: 20px; }
+    .form-field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+    .form-field label span { font-weight: normal; color: var(--gray); font-size: 12px; }
+
+    .form-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .project-form-card input,
+    .project-form-card select,
+    .project-form-card textarea {
+      width: 100%;
+      height: 46px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 15px;
+      font-size: 14px;
+      color: #1f333d;
+      outline: none;
+      background: #f8fafb;
+      font-family: inherit;
+      transition: var(--transition);
+      margin-bottom: 0;
+      box-sizing: border-box;
+    }
+
+    .project-form-card textarea { height: auto; padding: 12px 15px; resize: vertical; }
+    .project-form-card input[type="file"] { padding: 10px; height: auto; background: var(--white); }
+
+    .project-form-card input:focus,
+    .project-form-card select:focus,
+    .project-form-card textarea:focus {
+      border-color: var(--cyan-hover);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(25, 238, 226, 0.15);
+    }
+
+    .project-form-card small { display: block; color: var(--gray); font-size: 12px; margin-top: 8px; }
+    
+    .photo-preview { width: 100%; max-width: 250px; height: auto; border-radius: 8px; margin-top: 15px; object-fit: cover; border: 1px solid var(--border); }
+
+    /* Fieldsets (Contatos) */
+    .project-contact-fields {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      background: #f8fafb;
+    }
+    .project-contact-fields legend { font-weight: 800; font-size: 15px; color: var(--dark); padding: 0 10px; }
+    .project-contact-fields > p { font-size: 13px; color: var(--gray); margin-bottom: 20px; line-height: 1.5; }
+
+    /* Botões de Ação */
+    .project-form-actions { display: flex; gap: 15px; margin-top: 35px; }
+    
+    .project-submit-btn {
+      flex: 1; height: 50px; background: var(--cyan); color: var(--dark);
+      border: 0; border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer;
+      transition: var(--transition); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 15px rgba(25, 238, 226, 0.3);
+    }
+    .project-submit-btn:hover { background: var(--cyan-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(25, 238, 226, 0.5); }
+    .project-submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .project-delete-btn {
+      height: 50px; padding: 0 25px; background: transparent; color: #a4262c;
+      border: 1px solid #a4262c; border-radius: 10px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: var(--transition);
+    }
+    .project-delete-btn:hover { background: #fff1f1; }
+    .project-delete-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .form-message { color: #a4262c; font-size: 14px; margin-bottom: 15px; font-weight: 700; text-align: center; }
+
+    .project-back-link {
+      display: block; text-align: center; margin-top: 30px; color: var(--gray);
+      font-size: 14px; font-weight: 700; transition: 0.2s; text-decoration: none;
+    }
+    .project-back-link:hover { color: var(--dark); }
+
+    /* ===== RODAPÉ ===== */
+    footer {
+      background: var(--dark); padding: 25px 40px; color: white;
+      display: flex; align-items: center; gap: 20px; margin-top: auto;
+    }
+    .footer-logo { 
+      height: 25px; 
+      width: auto; 
+      object-fit: contain; 
+      filter: brightness(0) invert(1); 
+    }
+    .footer-links { margin-left: auto; display: flex; gap: 20px; font-size: 12px; }
+    .footer-links a { color: #a1b0b6; text-decoration: none; transition: 0.2s; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      header { padding: 0 20px; gap: 15px; }
+      .nav, .search-mini { display: none; }
+      .project-hero { padding: 40px 20px; }
+      .project-hero h1 { font-size: 30px; }
+      .project-form-main { padding: 20px 15px 40px; }
+      .project-form-card { padding: 30px 20px; }
+      .form-field-row { grid-template-columns: 1fr; gap: 0; }
+      .project-form-actions { flex-direction: column; }
+      .project-delete-btn { width: 100%; }
+      footer { flex-direction: column; text-align: center; gap: 15px; }
+      .footer-links { margin-left: 0; }
+    }
+  </style>
 </head>
 <body>
+
   <header>
     <a href="index.html" aria-label="Página inicial RecifeHub">
       <img src="imagens/Logo RecifeHub.png" alt="RecifeHub" class="logo">
@@ -15,29 +257,33 @@
 
     <nav class="nav">
       <a href="index.html">Início</a>
-      <a href="index.html#projetos">Projetos</a>
+      <a href="fullprojetos.html">Projetos</a>
       <a href="sobre.html">Sobre</a>
       <a href="ajuda.html">Ajuda</a>
     </nav>
 
     <div class="header-actions">
       <div class="search-wrap">
-        <input class="search-mini" type="search" aria-label="Pesquisar">
+        <input class="search-mini" type="search" aria-label="Pesquisar" placeholder="Pesquisar...">
       </div>
-      <button class="btn btn-login" onclick="window.location.href='login.html'">Entrar</button>
-      <button class="btn btn-register" onclick="window.location.href='cadastro.html'">Cadastrar</button>
+      
+      <button id="btn-login" class="btn btn-login" onclick="window.location.href='login.html'" style="display: block;">Entrar</button>
+      <button id="btn-register" class="btn btn-register" onclick="window.location.href='cadastro.html'" style="display: block;">Cadastrar</button>
+      <button id="btn-logout" class="btn btn-login" onclick="sair()" style="display: none;">Sair</button>
+      
+      <a href="perfil.html" id="btn-profile" title="Editar Perfil" style="display: none;">
+        <img id="foto-header" src="https://via.placeholder.com/40/04151F/19eee2?text=User" alt="Perfil" class="profile-pic">
+      </a>
     </div>
   </header>
 
-  <section class="hero project-hero">
+  <section class="project-hero">
     <div class="hero-content">
       <h1>Compartilhe sua ideia,<br><span>conecte seu projeto.</span></h1>
       <p class="hero-description">
-        Apresente sua iniciativa à comunidade RecifeHub e encontre pessoas
-        interessadas em construir um futuro melhor para a nossa cidade.
+        Apresente sua iniciativa à comunidade RecifeHub e encontre pessoas interessadas em construir um futuro melhor para a nossa cidade.
       </p>
     </div>
-    <div class="hero-photo"></div>
   </section>
 
   <main class="project-form-main">
@@ -54,14 +300,12 @@
       <form id="project-form" hidden>
         <div class="form-field">
           <label for="project-name">Nome do projeto</label>
-          <input id="project-name" name="name" type="text" maxlength="150" required
-            placeholder="Ex.: Horta comunitária do bairro">
+          <input id="project-name" name="name" type="text" maxlength="150" required placeholder="Ex.: Horta comunitária do bairro">
         </div>
 
         <div class="form-field">
           <label for="project-description">Sobre o projeto</label>
-          <textarea id="project-description" name="description" rows="5" maxlength="1200"
-            required placeholder="Conte o que o projeto faz e qual impacto deseja gerar."></textarea>
+          <textarea id="project-description" name="description" rows="5" maxlength="1200" required placeholder="Conte o que o projeto faz e qual impacto deseja gerar."></textarea>
         </div>
 
         <div class="form-field-row">
@@ -99,8 +343,7 @@
 
         <div class="form-field">
           <label for="project-participants">Nomes dos participantes</label>
-          <input id="project-participants" name="participants" type="text" maxlength="300" required
-            placeholder="Separe os nomes por vírgula">
+          <input id="project-participants" name="participants" type="text" maxlength="300" required placeholder="Separe os nomes por vírgula">
         </div>
 
         <fieldset class="project-contact-fields">
@@ -108,39 +351,33 @@
           <p>Informe pelo menos uma opção. Os contatos serão exibidos publicamente na página do projeto.</p>
           <div class="form-field">
             <label for="project-contact-email">E-mail</label>
-            <input id="project-contact-email" name="contactEmail" type="email" maxlength="254"
-              placeholder="contato@exemplo.com">
+            <input id="project-contact-email" name="contactEmail" type="email" maxlength="254" placeholder="contato@exemplo.com">
           </div>
           <div class="form-field-row">
             <div class="form-field">
               <label for="project-contact-github">GitHub</label>
-              <input id="project-contact-github" name="contactGithub" type="url" maxlength="300"
-                placeholder="https://github.com/usuario">
+              <input id="project-contact-github" name="contactGithub" type="url" maxlength="300" placeholder="https://github.com/usuario">
             </div>
             <div class="form-field">
               <label for="project-contact-linkedin">LinkedIn</label>
-              <input id="project-contact-linkedin" name="contactLinkedin" type="url" maxlength="300"
-                placeholder="https://www.linkedin.com/in/usuario">
+              <input id="project-contact-linkedin" name="contactLinkedin" type="url" maxlength="300" placeholder="https://www.linkedin.com/in/usuario">
             </div>
           </div>
         </fieldset>
 
         <div class="form-field">
           <label for="project-organization">Universidade ou empresa <span>(opcional)</span></label>
-          <input id="project-organization" name="organization" type="text" maxlength="150"
-            placeholder="Instituição à qual você pertence, se houver">
+          <input id="project-organization" name="organization" type="text" maxlength="150" placeholder="Instituição à qual você pertence, se houver">
         </div>
 
         <div class="form-field-row">
           <div class="form-field">
             <label for="project-city">Cidade</label>
-            <input id="project-city" name="city" type="text" maxlength="100" required
-              placeholder="Ex.: Recife">
+            <input id="project-city" name="city" type="text" maxlength="100" required placeholder="Ex.: Recife">
           </div>
           <div class="form-field">
             <label for="project-state">Estado</label>
-            <input id="project-state" name="state" type="text" maxlength="50" required
-              placeholder="Ex.: PE">
+            <input id="project-state" name="state" type="text" maxlength="50" required placeholder="Ex.: PE">
           </div>
         </div>
 
@@ -159,7 +396,7 @@
 
   <footer>
     <img src="imagens/Logo RecifeHub.png" alt="RecifeHub" class="footer-logo">
-    <div>Ideias que constroem o futuro do Recife</div>
+    <div style="font-size: 13px;">Ideias que constroem o futuro do Recife</div>
     <div class="footer-links">
       <a href="termos-de-uso.html">Termos de Uso</a>
       <a href="#">Contato</a>
@@ -168,6 +405,68 @@
   </footer>
 
   <script>
+    // ===== INÍCIO DO SCRIPT DE VERIFICAÇÃO DE LOGIN NO CABEÇALHO =====
+    const apiUrlBase = "https://recifehub-jk11.onrender.com";
+
+    async function atualizarBotoesLogin() {
+      try {
+        const resposta = await fetch(`${apiUrlBase}/api/sessao`, { 
+          method: "GET",
+          credentials: "include",
+          headers: { "Accept": "application/json" }
+        });
+        
+        if (resposta.ok) {
+          const session = await resposta.json();
+          
+          if (session.autenticado && session.usuario) {
+            const user = session.usuario;
+            
+            document.getElementById("btn-login").style.display = "none";
+            document.getElementById("btn-register").style.display = "none";
+            document.getElementById("btn-logout").style.display = "block";
+            
+            const btnProfile = document.getElementById("btn-profile");
+            btnProfile.style.display = "block";
+            
+            const imgPerfil = document.getElementById("foto-header");
+            imgPerfil.style.display = "block";
+            if (user.photo || user.avatar) {
+              imgPerfil.src = user.photo || user.avatar;
+            }
+            return;
+          }
+        }
+        
+        document.getElementById("btn-login").style.display = "block";
+        document.getElementById("btn-register").style.display = "block";
+        document.getElementById("btn-logout").style.display = "none";
+        document.getElementById("btn-profile").style.display = "none";
+        
+      } catch (erro) {
+        console.error("Erro ao verificar login:", erro);
+        document.getElementById("btn-login").style.display = "block";
+        document.getElementById("btn-register").style.display = "block";
+        document.getElementById("btn-logout").style.display = "none";
+        document.getElementById("btn-profile").style.display = "none";
+      }
+    }
+
+    async function sair() {
+      if (!confirm("Tem certeza que deseja sair da sua conta?")) return;
+      try {
+        await fetch(`${apiUrlBase}/api/logout`, { method: "POST", credentials: "include" });
+      } catch (erro) {
+        console.error("Erro ao sair.", erro);
+      }
+      window.location.reload();
+    }
+
+    atualizarBotoesLogin();
+    // ===== FIM DO SCRIPT DE VERIFICAÇÃO =====
+
+
+    // --- SEU JAVASCRIPT ORIGINAL DE PROJETOS CONTINUA AQUI EMBAIXO ---
     const projectForm = document.getElementById("project-form");
     const photoInput = document.getElementById("project-photo");
     const photoPreview = document.getElementById("photo-preview");
