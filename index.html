@@ -561,7 +561,6 @@
     const loginButton = document.getElementById("btn-login");
     const registerButton = document.getElementById("btn-register");
     const logoutButton = document.getElementById("btn-logout");
-    const apiUrl = "https://recifehub-jk11.onrender.com";
     const knowledgeAreas = [
       "Tecnologia e Inovação", "Educação", "Saúde", "Meio Ambiente", "Cultura e Artes",
       "Desenvolvimento Social", "Ciência e Pesquisa", "Economia e Empreendedorismo",
@@ -633,6 +632,8 @@
           span.textContent = contagem[cat];
         }
       });
+    }
+
     async function atualizarEstadoAutenticacao() {
       try {
         const response = await fetch(`${apiUrl}/api/sessao`, {
