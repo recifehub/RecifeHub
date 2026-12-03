@@ -114,7 +114,7 @@
       transition: var(--transition);
     }
 
-    /* REGRA PARA O CAPELO */
+    /* DEIXAR CAPELO GRANDAO */
     .icone-capelo-wrapper {
       display: flex;
       align-items: center;
@@ -201,7 +201,7 @@
 
     .project-empty-state { padding: 30px; border-radius: 8px; background: white; color: var(--gray); text-align: center; border: 1px solid var(--border); }
 
-    /* ===== BARRA LATERAL (SIDEBAR) ===== */
+    /* ===== EH DE LADINHO PAPAI ===== */
     aside { display: flex; flex-direction: column; gap: 20px; }
     
     .side-card {
@@ -252,7 +252,7 @@
     }
     .category:hover { background: #f8fafb; transform: translateX(4px); border-color: var(--cyan); }
     
-    /* NOVA CLASSE PARA AS IMAGENS DOS ÍCONES */
+    /* CLASS PROS ICONE */
     .cat-icon-img { 
       width: 20px; 
       height: 20px; 
@@ -330,7 +330,7 @@
         <input class="search-mini" type="search" aria-label="Pesquisar" placeholder="Pesquisar...">
       </div>
       
-      <!-- BOTÕES DE VISITANTE -->
+      <!-- BOTAO DE VISITANTE -->
       <button id="btn-login" class="btn btn-login" onclick="window.location.href='login.html'" style="display: block;">
         Entrar
       </button>
@@ -338,7 +338,7 @@
         Cadastrar
       </button>
 
-      <!-- BOTÕES DE USUÁRIO LOGADO -->
+      <!-- BOTAO DE USUÁRIO LOGADO -->
       <button id="btn-logout" class="btn btn-login" onclick="sair()" style="display: none;">
         Sair
       </button>
@@ -413,7 +413,7 @@
         </div>
 
         <div id="submitted-projects" class="project-cards" aria-live="polite">
-          <!-- Os cards são carregados pelo JavaScript -->
+          <!-- os cards são carregados pelo js -->
         </div>
         <p id="project-empty-state" class="project-empty-state" hidden>
           Nenhum projeto corresponde aos filtros selecionados.
@@ -435,7 +435,7 @@
 
         <h2 class="categories-title">Categorias de projetos</h2>
 
-        <!-- Contagens dinâmicas: adicionado data-categoria e número inicial 0 -->
+        <!-- contagem dinâmicas -->
         <a class="category" href="fullprojetos.html?categoria=Pesquisa#projetos">
           <img src="imagens/Ícone Minimalista de Capelo de Formatura.png" alt="Ícone Pesquisa" class="cat-icon-img"> 
           Pesquisa <span class="count" data-categoria="Pesquisa">0</span>
@@ -482,7 +482,7 @@
   <script>
     const apiUrl = "https://recifehub-jk11.onrender.com";
     
-    // 1. FUNÇÃO PARA VERIFICAR SE ESTÁ LOGADO E ATUALIZAR OS BOTÕES
+    // 1. VER SE FUNFANDO E SE TA LOGADO PRA ATT OS BOTAO
     async function atualizarBotoesLogin() {
       try {
         const resposta = await fetch(`${apiUrl}/api/sessao`, { 
@@ -526,7 +526,7 @@
       }
     }
 
-    // 2. FUNÇÃO PARA SAIR (BOTÃO SAIR)
+    // 2. FUNÇÃO DO BOTAO DE LOGOUT
     async function sair() {
       if (!confirm("Tem certeza que deseja sair da sua conta?")) return;
       
@@ -544,7 +544,7 @@
 
     atualizarBotoesLogin();
 
-    // --- SCRIPT DE PROJETOS ---
+    // --- PROJETOS ---
     function limparFiltros() {
       document.getElementById("project-search").value = "";
       document.getElementById("area-filter").value = "";
@@ -596,9 +596,8 @@
     areaFilter.addEventListener("change", aplicarFiltrosProjetos);
     statusFilter.addEventListener("change", aplicarFiltrosProjetos);
 
-    // === NOVA FUNÇÃO: CONTAGEM REAL DE CATEGORIAS ===
+    // === A CONTAGEM DINAMICA LA ===
     function atualizarContagemCategorias() {
-      // Objeto com as categorias da sidebar inicializadas em zero
       const contagem = {
         "Pesquisa": 0,
         "Teses": 0,
@@ -608,15 +607,15 @@
         "Outros": 0
       };
 
-      // Pega todos os cards de projeto carregados
+      // ve todos os cards de projeto carregados
       const cards = submittedProjects.querySelectorAll(".project-card");
 
       cards.forEach(card => {
-        // Pega a tag (que contém o nome da área do projeto)
+        // ve a tag (que tem o nome da área do projeto)
         const tagElement = card.querySelector(".tag");
         const categoriaProjeto = tagElement ? tagElement.textContent.trim() : "Outros";
 
-        // Soma 1 na categoria correspondente, ou joga em "Outros" se não existir na lista
+        // add 1 na categoria que corresponde, ou joga na aba 'Outros' se não existir a categoria na lista
         if (contagem.hasOwnProperty(categoriaProjeto)) {
           contagem[categoriaProjeto]++;
         } else {
@@ -624,7 +623,7 @@
         }
       });
 
-      // Atualiza os números no HTML da sidebar
+      // att os numeros na aba 'eh de ladinho papai'
       const spanCounts = document.querySelectorAll(".count");
       spanCounts.forEach(span => {
         const cat = span.getAttribute("data-categoria");
@@ -741,7 +740,7 @@
         
         aplicarFiltrosProjetos();
         
-        // Atualiza a contagem de categorias após renderizar os cards
+        // att a contagem dps de renderizar os cards
         atualizarContagemCategorias();
 
       } catch (error) {
