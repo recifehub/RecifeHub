@@ -5,185 +5,281 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrar - RecifeHub</title>
   <link rel="shortcut icon" type="image/x-icon" href="imagens/icon.png">
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --dark: #06202b;
-      --dark2: #0d2c38;
+      --dark: #04151F;
       --cyan: #19eee2;
-      --white: #fff;
+      --cyan-hover: #14d4c9;
       --gray: #718087;
+      --border: #d3dadd;
+      --white: #ffffff;
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --font: Arial, Helvetica, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg, #06202b, #123a47);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--white);
+      font-family: var(--font);
+      color: #333;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px;
+      background-color: var(--dark);
+      
+      background-image: 
+        linear-gradient(rgba(4, 21, 31, 0.6), rgba(4, 21, 31, 0.85)), 
+        url('imagens/recife01.jpg'); 
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      animation: zoomFundo 20s infinite alternate;
     }
 
+    @keyframes zoomFundo {
+      0% { background-size: 100%; }
+      100% { background-size: 105%; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* Card Principal */
     .container {
-      width: 900px;
-      max-width: 92%;
-      min-height: 540px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: white;
-      border-radius: 18px;
+      width: 840px;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+      display: grid;
+      grid-template-columns: 42% 58%;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      animation: cardSurge 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      opacity: 0;
+      transform: translateY(30px);
     }
 
+    @keyframes cardSurge {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lado Esquerdo (Escuro) */
     .welcome {
       background: var(--dark);
-      padding: 55px 45px;
+      color: white;
+      padding: 40px 35px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .logo {
-      color: var(--cyan);
-      font-size: 30px;
-      font-weight: bold;
-      margin-bottom: 45px;
+    .welcome::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(25, 238, 226, 0.15) 0%, transparent 60%);
+      animation: girarLuz 15s linear infinite;
+      pointer-events: none;
     }
 
+    .welcome .logo-img { 
+      max-width: 160px; 
+      margin-bottom: 25px; 
+      animation: fadeInDown 0.8s ease 0.2s forwards;
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    
     .welcome h1 {
-      font-size: 34px;
-      margin-bottom: 18px;
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: var(--white);
+      animation: fadeInDown 0.8s ease 0.3s forwards;
+      opacity: 0;
+      transform: translateY(-10px);
     }
-
-    .welcome h1 span { color: var(--cyan); }
-
+    
     .welcome p {
-      color: #d6e1e4;
-      line-height: 1.5;
-      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.4;
+      font-size: 12px;
+      margin-bottom: 30px;
+      animation: fadeInDown 0.8s ease 0.4s forwards;
+      opacity: 0;
+      transform: translateY(-10px);
     }
 
+    @keyframes fadeInDown {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-slogan-img { 
+      max-width: 180px; 
+      margin-top: auto; 
+      position: relative; 
+      z-index: 2;
+      animation: fadeInUp 0.8s ease 0.6s forwards;
+      opacity: 0;
+      transform: translateY(10px);
+      filter: drop-shadow(0px 4px 10px rgba(25, 238, 226, 0.2));
+      transition: var(--transition);
+    }
+
+    .welcome-slogan-img:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lado Direito (Formulário) */
     .login {
-      color: #263d46;
-      padding: 50px 45px;
+      padding: 45px 45px;
+      color: #1f333d;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    .login h2 {
-      font-size: 29px;
-      margin-bottom: 8px;
-    }
+    .login h2 { font-size: 24px; margin-bottom: 6px; color: var(--dark); }
+    .subtitle { color: var(--gray); font-size: 13px; margin-bottom: 25px; }
 
-    .subtitle {
-      color: var(--gray);
-      font-size: 14px;
-      margin-bottom: 30px;
-    }
-
-    label {
-      font-size: 13px;
-      font-weight: bold;
-      margin-bottom: 7px;
-      display: block;
+    label { 
+      display: block; font-size: 11px; font-weight: bold; margin-bottom: 6px; color: #334e59;
+      transition: var(--transition);
     }
 
     input {
       width: 100%;
-      height: 45px;
-      border: 1px solid #d3dadd;
+      height: 44px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0 14px;
-      font-size: 14px;
-      margin-bottom: 17px;
+      padding: 0 12px;
+      font-size: 13px;
+      color: #1f333d;
       outline: none;
+      margin-bottom: 18px;
+      background: #f8fafb;
+      font-family: inherit;
+      transition: var(--transition);
     }
 
-    input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(25,238,226,.15);
+    input:focus { 
+      border-color: var(--cyan-hover); 
+      background: var(--white); 
+      box-shadow: 0 0 0 4px rgba(25, 238, 226, 0.15);
+      transform: translateY(-1px);
     }
 
     .forgot {
       text-align: right;
-      color: #00aaa1;
-      font-size: 12px;
-      margin-top: -8px;
-      margin-bottom: 22px;
+      color: var(--cyan-hover);
+      font-size: 11px;
+      margin-top: -10px;
+      margin-bottom: 20px;
       cursor: pointer;
+      transition: var(--transition);
     }
+    .forgot:hover { color: var(--dark); }
 
+    /* Botão com efeito shine */
     .btn {
-      width: 100%;
-      height: 45px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--cyan);
-      color: #06303a;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
+      width: 100%; height: 46px; 
+      background: var(--cyan); 
+      color: var(--dark);
+      border: 0; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; 
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
     }
 
-    .btn:hover { filter: brightness(.93); }
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::after { left: 100%; }
+
+    .btn:hover { 
+      background: var(--cyan-hover); 
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(25, 238, 226, 0.4);
+    }
+    .btn:active { transform: translateY(0); }
 
     .register {
       text-align: center;
-      margin-top: 22px;
-      font-size: 13px;
+      margin-top: 24px;
+      font-size: 12px;
       color: var(--gray);
     }
 
     .register a {
-      color: #00aaa1;
+      color: var(--cyan-hover);
       font-weight: bold;
-      text-decoration: none;
+      transition: var(--transition);
     }
+    .register a:hover { color: var(--dark); }
 
     .back {
-      margin-top: 22px;
       text-align: center;
+      margin-top: 12px;
       font-size: 12px;
     }
+    .back a { color: #74838a; transition: var(--transition); display: inline-block; }
+    .back a:hover { color: var(--dark); transform: translateX(-3px); }
 
-    .back a {
-      color: #53666d;
-      text-decoration: none;
-    }
-
-    @media (max-width: 700px) {
-      .container { grid-template-columns: 1fr; }
-      .welcome { padding: 30px; min-height: 220px; }
-      .logo { margin-bottom: 20px; }
-      .welcome h1 { font-size: 27px; }
-      .login { padding: 35px 30px; }
+    /* Responsividade */
+    @media (max-width: 800px) {
+      .container { grid-template-columns: 1fr; width: 100%; max-width: 450px; }
+      .welcome { padding: 35px 25px; text-align: center; }
+      .welcome .logo-img { margin: 0 auto 15px; }
+      .welcome-slogan-img { margin: 20px auto 0; } 
+      .login { padding: 35px 25px; }
+      body { background-attachment: scroll; animation: none; }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-
+    
+    <!-- Lado Esquerdo -->
     <section class="welcome">
-      <div class="logo">⌘ RecifeHub</div>
-
-      <h1>Bem-vindo ao<br><span>RecifeHub.</span></h1>
-
-      <p>
-        Entre na sua conta para acompanhar projetos,
-        compartilhar ideias e se conectar com pessoas
-        e instituições do Recife.
-      </p>
+      <img src="imagens/Logo RecifeHub.png" alt="Logo RecifeHub" class="logo-img">
+      
+      <h1>Bem-vindo<br>de volta!</h1>
+      <p>Entre na sua conta para acompanhar projetos, compartilhar ideias e se conectar com pessoas e instituições do Recife.</p>
+      
+      <!-- Imagem do slogan -->
+      <img src="imagens/Juntos por uma cidade melhor!.png" alt="Juntos por uma cidade melhor!" class="welcome-slogan-img">
     </section>
 
+    <!-- Lado Direito (Login) -->
     <section class="login">
       <h2>Entrar</h2>
       <p class="subtitle">Acesse sua conta do RecifeHub</p>
-      <p id="login-redirect-notice" class="subtitle" hidden>
+      
+      <!-- Aviso de redirecionamento mantido oculto por padrão -->
+      <p id="login-redirect-notice" class="subtitle" hidden style="color: #d97706; font-weight: bold; margin-top: -15px;">
         Entre na sua conta para cadastrar um projeto.
       </p>
 
@@ -192,16 +288,18 @@
         <input
           type="email"
           id="email"
-          placeholder="Digite seu e-mail"
+          placeholder="seuemail@exemplo.com"
           required
+          autocomplete="email"
         >
 
         <label for="senha">Senha</label>
         <input
           type="password"
           id="senha"
-          placeholder="Digite sua senha"
+          placeholder="Sua senha"
           required
+          autocomplete="current-password"
         >
 
         <div class="forgot">Esqueceu sua senha?</div>
@@ -222,50 +320,69 @@
   </div>
 
   <script>
-const loginParams = new URLSearchParams(window.location.search);
-const redirectToProject = loginParams.get("redirect") === "projeto.html";
-const projectIdToEdit = loginParams.get("editar");
-if (redirectToProject) {
-    document.getElementById("login-redirect-notice").hidden = false;
-    if (projectIdToEdit) {
-        document.getElementById("login-redirect-notice").textContent =
-            "Entre na sua conta para editar este projeto.";
-    }
-}
-
-async function entrar(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("email").value;
-    const senha = document.getElementById("senha").value;
-
-    try {
-        const resposta = await fetch("https://recifehub-jk11.onrender.com/api/login", {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            credentials: "include",
-
-            body: JSON.stringify({
-                email: email,
-                senha: senha
-            })
-        });
-
-        const resultado = await resposta.json();
-
-        if (!resposta.ok) {
-            alert(resultado.erro);
-            return;
+    // --- INÍCIO DO SEU JAVASCRIPT ORIGINAL ---
+    const loginParams = new URLSearchParams(window.location.search);
+    const redirectToProject = loginParams.get("redirect") === "projeto.html";
+    const projectIdToEdit = loginParams.get("editar");
+    
+    if (redirectToProject) {
+        document.getElementById("login-redirect-notice").hidden = false;
+        if (projectIdToEdit) {
+            document.getElementById("login-redirect-notice").textContent =
+                "Entre na sua conta para editar este projeto.";
         }
+    }
 
-        alert("Bem-vindo, " + resultado.usuario.nome + "!");
-        const destination = new URL("projeto.html", window.location.href);
-        if (redirectToProject && projectIdToEdit) {
-            destination.searchParams.set("editar", projectIdToEdit);
+    async function entrar(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("email").value;
+        const senha = document.getElementById("senha").value;
+
+        // --- MUDANÇA APENAS VISUAL NO BOTÃO ---
+        const btn = document.querySelector('.btn');
+        const textoOriginal = btn.innerHTML;
+        btn.innerHTML = "Entrando...";
+        btn.style.opacity = "0.8";
+        btn.disabled = true;
+
+        try {
+            const resposta = await fetch("https://recifehub-jk11.onrender.com/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include",
+                body: JSON.stringify({
+                    email: email,
+                    senha: senha
+                })
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                alert(resultado.erro);
+                return; // O finally vai restaurar o botão
+            }
+
+            alert("Bem-vindo, " + resultado.usuario.nome + "!");
+            const destination = new URL("projeto.html", window.location.href);
+            
+            if (redirectToProject && projectIdToEdit) {
+                destination.searchParams.set("editar", projectIdToEdit);
+            }
+            
+            window.location.href = redirectToProject ? destination.href : "index.html";
+
+        } catch (erro) {
+            console.error("Erro:", erro);
+            alert("Não foi possível conectar ao servidor.");
+        } finally {
+            // Restaura o botão caso dê erro ou o alerta seja fechado
+            btn.innerHTML = textoOriginal;
+            btn.style.opacity = "1";
+            btn.disabled = false;
         }
         window.location.href = redirectToProject ? destination.href : "index.html";
 
@@ -273,7 +390,7 @@ async function entrar(event) {
         console.error("Erro:", erro);
         alert("Não foi possível conectar ao servidor.");
     }
-}
+    // --- FIM DO SEU JAVASCRIPT ORIGINAL ---
   </script>
 
 </body>

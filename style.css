@@ -1,8 +1,3 @@
-/* =========================================================
-   RecifeHub - style.css
-   Cores originais preservadas. Degradê ultra natural.
-   ========================================================= */
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -772,7 +767,7 @@ footer > div:not(.footer-links),
 .project-contact-list a { width: fit-content; color: #007f78; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
 .project-contact-list span { color: #52666e; font-size: 12px; overflow-wrap: anywhere; }
 
-/* ===== PÁGINA SOBRE (Mantido) ===== */
+/* ===== PÁGINA SOBRE ===== */
 .about-hero { min-height: 270px; display: flex; grid-template-columns: none; }
 .about-hero .hero-photo { display: none; }
 .about-hero .hero-content { width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 30px 46px; }
@@ -805,7 +800,7 @@ footer > div:not(.footer-links),
 .about-team-list li:hover { border-color: #00aaa1; background: #f6fdfc; }
 .about-team-list li::before { content: "•"; margin-right: 9px; color: #00aaa1; }
 
-/* ===== TERMOS DE USO / AJUDA (Mantido) ===== */
+/* ===== TERMOS DE USO / AJUDA ===== */
 .legal-hero, .help-hero { min-height: 225px; display: flex; grid-template-columns: none; }
 .legal-hero .hero-photo, .help-hero .hero-photo { display: none; }
 .legal-hero .hero-content, .help-hero .hero-content { width: 100%; display: flex; flex-direction: column; justify-content: center; padding: 28px 46px; }

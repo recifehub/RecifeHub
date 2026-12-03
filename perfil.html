@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Perfil - RecifeHub</title>
+  <link rel="shortcut icon" type="image/x-icon" href="imagens/icon.png">
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    /* ===== AJUSTES DO CABEÇALHO ===== */
+    header {
+      height: 72px;
+      background: rgba(4, 21, 31, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      gap: 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .logo { height: 35px; width: auto; padding: 0; border-radius: 0; }
+
+    .nav { display: flex; gap: 30px; font-weight: 700; font-size: 14px; }
+    .nav a { color: #a1b0b6; padding-bottom: 4px; border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav a:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 15px; }
+    
+    .search-mini {
+      width: 200px; height: 38px; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+      padding: 0 15px; color: white; outline: none;
+    }
+
+    .btn { height: 38px; padding: 0 24px; border-radius: 20px; font-weight: bold; font-size: 14px; transition: 0.2s; }
+    .btn-login { border: 2px solid var(--cyan); color: var(--cyan); background: transparent; }
+    .btn-login:hover { background: rgba(25, 238, 226, 0.1); }
+    .btn-register { background: var(--cyan); color: var(--dark); border: 2px solid var(--cyan); }
+    .btn-register:hover { background: #14d4c9; }
+
+    /* ===== AJUSTES DA BOX (HERO) ===== */
+    .project-hero {
+      background: linear-gradient(135deg, var(--dark) 0%, #092b38 100%);
+      padding: 50px 40px;
+      text-align: center;
+      border-bottom: 3px solid var(--cyan);
+      margin-bottom: 40px;
+    }
+
+    .project-hero .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .project-hero h1 {
+      font-size: 36px;
+      color: white;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .project-hero h1 span { color: var(--cyan); }
+
+    .project-hero .hero-description {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.5;
+      max-width: 600px;
+    }
+
+    .hero-photo { display: none; /* Remove a foto lateral antiga */ }
+
+    /* ===== OUTROS AJUSTES ===== */
+    .profile-photo-edit {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--border);
+    }
+    .profile-photo-preview {
+      width: 90px; height: 90px; border-radius: 50%; object-fit: cover;
+      background: var(--bg); border: 3px solid var(--cyan); box-shadow: var(--shadow-sm);
+    }
+    .profile-photo-input { display: flex; flex-direction: column; gap: 8px; }
+    .profile-photo-input label {
+      display: inline-block; background: var(--cyan-light); color: var(--dark);
+      padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: center; transition: var(--transition);
+    }
+    .profile-photo-input label:hover { background: var(--cyan); }
+    .profile-photo-input input[type="file"] { display: none; }
+    .profile-photo-input small { color: var(--muted); font-size: 11px; }
+
+    /* Ajuste do Rodapé */
+    footer {
+      background: rgba(4, 21, 31, 0.95);
+      padding: 20px 40px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: auto;
+    }
+    .footer-logo { height: 25px; width: auto; filter: brightness(0) invert(1); margin-right: 0; }
+    .footer-links { margin-left: auto; display: flex; gap: 20px; font-size: 12px; }
+    .footer-links a { color: #a1b0b6; transition: 0.2s; }
+    .footer-links a:hover { color: var(--cyan); }
+  </style>
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh; background: var(--bg);">
+
+  <!-- CABEÇALHO -->
+  <header>
+    <a href="index.html">
+      <img src="imagens/Logo RecifeHub.png" alt="RecifeHub" class="logo">
+    </a>
+
+    <nav class="nav">
+      <a href="index.html">Início</a>
+      <a href="fullprojetos.html">Projetos</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="ajuda.html">Ajuda</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-wrap">
+        <input class="search-mini" type="search" aria-label="Pesquisar" placeholder="Pesquisar...">
+      </div>
+      <button id="btn-login" class="btn btn-login" onclick="window.location.href='login.html'" hidden>Entrar</button>
+      <button id="btn-register" class="btn btn-register" onclick="window.location.href='cadastro.html'" hidden>Cadastrar</button>
+      <button id="btn-logout" class="btn btn-login" onclick="sair()" hidden>Sair</button>
+    </div>
+  </header>
+
+  <!-- BOX (HERO) NOVA -->
+  <section class="project-hero">
+    <div class="hero-content">
+      <h1>Editar <span>Perfil</span></h1>
+      <p class="hero-description">
+        Mantenha seus dados atualizados e escolha uma foto para que as pessoas e instituições reconheçam você no RecifeHub.
+      </p>
+    </div>
+  </section>
+
+  <main class="project-form-main" style="flex: 1; padding-top: 0;">
+    <div class="project-form-card">
+      
+      <div class="project-form-heading">
+        <h2>Suas Informações</h2>
+        <p>Altere os campos abaixo e clique em salvar para atualizar seu perfil.</p>
+      </div>
+
+      <form id="form-editar-perfil">
+        
+        <div class="profile-photo-edit">
+          <img id="foto-preview" 
+               src="https://via.placeholder.com/150/04151F/19eee2?text=Foto" 
+               alt="Foto de perfil" 
+               class="profile-photo-preview">
+          
+          <div class="profile-photo-input">
+            <label for="foto">Alterar Foto</label>
+            <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/jpg">
+            <small>Formatos: JPG ou PNG. Max 5MB.</small>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+        </div>
+
+        <div class="form-field-row">
+          <div class="form-field">
+            <label for="email">E-mail <span>(Não pode ser alterado)</span></label>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" readonly style="background: #f1f1f1; cursor: not-allowed;">
+          </div>
+          <div class="form-field">
+            <label for="telefone">Telefone <span>(opcional)</span></label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(81) 99999-9999">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="area-atuacao">Área de Atuação</label>
+          <select id="area-atuacao" name="area-atuacao">
+            <option value="">Selecione uma área</option>
+            <option value="Estudante">Estudante</option>
+            <option value="Pesquisador">Pesquisador(a)</option>
+            <option value="Professor">Professor(a)</option>
+            <option value="Profissional">Profissional do Mercado</option>
+            <option value="Instituição">Representante de Instituição</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="instituicao">Instituição / Organização <span>(opcional)</span></label>
+          <input type="text" id="instituicao" name="instituicao" placeholder="Ex: UFPE, Prefeitura do Recife, etc.">
+        </div>
+
+        <div class="form-field">
+          <label for="bio">Biografia / Sobre você</label>
+          <textarea id="bio" name="bio" placeholder="Fale um pouco sobre suas áreas de interesse e projetos..." rows="5"></textarea>
+        </div>
+
+        <div class="form-message" id="mensagem-feedback" style="margin-bottom: 15px; font-weight: bold;"></div>
+
+        <div class="project-form-actions" style="margin-top: 20px;">
+          <a href="index.html" class="project-delete-btn" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">
+            Cancelar
+          </a>
+          <button type="submit" class="project-submit-btn" id="btn-salvar">
+            Salvar Alterações
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- RODAPÉ NOVO -->
+  <footer>
+    <img src="imagens/Logo RecifeHub.png" alt="RecifeHub" class="footer-logo">
+    <div style="font-size: 13px;">Ideias que constroem o futuro do Recife</div>
+    <div class="footer-links">
+      <a href="termos-de-uso.html">Termos de Uso</a>
+      <a href="#">Contato</a>
+      <a href="termos-de-uso.html#privacidade">Privacidade</a>
+    </div>
+  </footer>
+
+  <script>
+    const apiUrl = "https://recifehub-jk11.onrender.com";
+    const formPerfil = document.getElementById("form-editar-perfil");
+    const msgFeedback = document.getElementById("mensagem-feedback");
+    const btnSalvar = document.getElementById("btn-salvar");
+    const inputFoto = document.getElementById("foto");
+    const fotoPreview = document.getElementById("foto-preview");
+
+    inputFoto.addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+          msgFeedback.textContent = "A imagem é muito grande. Escolha uma menor que 5MB.";
+          msgFeedback.style.color = "#a4262c";
+          inputFoto.value = ""; 
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          fotoPreview.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        msgFeedback.textContent = ""; 
+      }
+    });
+
+    async function carregarDadosUsuario() {
+      try {
+        const response = await fetch(`${apiUrl}/api/me`, { 
+          credentials: "include",
+          headers: { "Accept": "application/json" }
+        });
+        
+        if (!response.ok) {
+          if(response.status === 401 || response.status === 403) {
+            alert("Sua sessão expirou ou o navegador bloqueou o cookie. Faça login novamente.");
+            window.location.href = "login.html";
+            return;
+          }
+          throw new Error("Erro ao carregar os dados da API");
+        }
+
+        const user = await response.json();
+
+        document.getElementById("nome").value = user.name || "";
+        document.getElementById("email").value = user.email || "";
+        document.getElementById("telefone").value = user.phone || "";
+        document.getElementById("area-atuacao").value = user.area || "";
+        document.getElementById("instituicao").value = user.organization || "";
+        document.getElementById("bio").value = user.bio || "";
+
+        if (user.photo || user.avatar) {
+          fotoPreview.src = user.photo || user.avatar;
+        }
+
+        document.getElementById("btn-login").hidden = true;
+        document.getElementById("btn-register").hidden = true;
+        document.getElementById("btn-logout").hidden = false;
+
+      } catch (error) {
+        console.error("Erro ao carregar dados:", error);
+        msgFeedback.textContent = "Não foi possível carregar seus dados. Verifique sua conexão.";
+        msgFeedback.style.color = "#a4262c";
+      }
+    }
+
+    formPerfil.addEventListener("submit", async (e) => {
+      e.preventDefault(); 
+
+      const formData = new FormData();
+      formData.append("name", document.getElementById("nome").value);
+      formData.append("phone", document.getElementById("telefone").value);
+      formData.append("area", document.getElementById("area-atuacao").value);
+      formData.append("organization", document.getElementById("instituicao").value);
+      formData.append("bio", document.getElementById("bio").value);
+
+      if (inputFoto.files.length > 0) {
+        formData.append("photo", inputFoto.files[0]);
+      }
+
+      try {
+        btnSalvar.textContent = "Salvando...";
+        btnSalvar.disabled = true;
+        msgFeedback.textContent = "";
+        
+        const response = await fetch(`${apiUrl}/api/usuarios/perfil`, {
+          method: "PUT", 
+          credentials: "include", 
+          body: formData
+        });
+
+        if (response.ok) {
+          msgFeedback.textContent = "Perfil atualizado com sucesso!";
+          msgFeedback.style.color = "#008f88";
+          setTimeout(() => {
+            window.location.href = "index.html"; 
+          }, 2000);
+        } else {
+          const errorData = await response.json();
+          throw new Error(errorData.message || "Erro ao atualizar o perfil.");
+        }
+
+      } catch (error) {
+        console.error("Erro ao salvar:", error);
+        msgFeedback.textContent = error.message || "Não foi possível salvar as alterações.";
+        msgFeedback.style.color = "#a4262c";
+      } finally {
+        btnSalvar.textContent = "Salvar Alterações";
+        btnSalvar.disabled = false;
+      }
+    });
+
+    async function sair() {
+      try {
+        await fetch(`${apiUrl}/api/logout`, { method: "POST", credentials: "include" });
+      } catch (erro) { console.error("Erro ao sair.", erro); }
+      window.location.href = "index.html";
+    }
+
+    carregarDadosUsuario();
+  </script>
+</body>
+</html>

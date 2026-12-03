@@ -4,178 +4,264 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cadastrar - RecifeHub</title>
- <link rel="shortcut icon" type="image/x-icon" href="imagens/icon.png">
+  <link rel="shortcut icon" type="image/x-icon" href="imagens/icon.png">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --dark: #06202b;
+      --dark: #04151F;
       --cyan: #19eee2;
+      --cyan-hover: #14d4c9;
       --gray: #718087;
+      --border: #d3dadd;
+      --white: #ffffff;
+      --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --font: Arial, Helvetica, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg, #06202b, #123a47);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 25px;
+      font-family: var(--font);
+      color: #333;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px;
+      background-color: var(--dark);
+      
+      background-image: 
+        linear-gradient(rgba(4, 21, 31, 0.6), rgba(4, 21, 31, 0.85)), 
+        url('imagens/recife01.jpg'); 
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      animation: zoomFundo 20s infinite alternate;
     }
 
+    @keyframes zoomFundo {
+      0% { background-size: 100%; }
+      100% { background-size: 105%; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
     .container {
-      width: 940px;
+      width: 840px;
       max-width: 100%;
-      background: white;
-      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 38% 62%;
-      box-shadow: 0 15px 45px rgba(0,0,0,.3);
+      grid-template-columns: 42% 58%;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      animation: cardSurge 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    @keyframes cardSurge {
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .welcome {
       background: var(--dark);
       color: white;
-      padding: 45px 38px;
+      padding: 40px 35px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .logo {
-      color: var(--cyan);
-      font-size: 29px;
-      font-weight: bold;
-      margin-bottom: 45px;
+    .welcome::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(25, 238, 226, 0.15) 0%, transparent 60%);
+      animation: girarLuz 15s linear infinite;
+      pointer-events: none;
     }
 
+    .welcome .logo-img { 
+      max-width: 160px; 
+      margin-bottom: 25px; 
+      animation: fadeInDown 0.8s ease 0.2s forwards;
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    
     .welcome h1 {
-      font-size: 30px;
+      font-size: 28px;
       line-height: 1.2;
-      margin-bottom: 17px;
+      margin-bottom: 12px;
+      color: var(--white);
+      animation: fadeInDown 0.8s ease 0.3s forwards;
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    
+    .welcome p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.4;
+      font-size: 12px;
+      margin-bottom: 30px;
+      animation: fadeInDown 0.8s ease 0.4s forwards;
+      opacity: 0;
+      transform: translateY(-10px);
     }
 
-    .welcome h1 span { color: var(--cyan); }
+    @keyframes fadeInDown {
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    .welcome p {
-      color: #d7e2e5;
-      line-height: 1.5;
-      font-size: 14px;
+    .features-list { display: flex; flex-direction: column; gap: 18px; margin-bottom: 30px; position: relative; z-index: 2; }
+    .feature-item { 
+      display: flex; gap: 12px; align-items: center; font-size: 11px; color: rgba(255,255,255,0.8);
+      transition: var(--transition);
+    }
+    .feature-item:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+    
+    /* Estilo único para todas as imagens de ícones */
+    .feature-icon-img {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      object-fit: contain;
+      transition: var(--transition);
+    }
+
+    .feature-item:hover .feature-icon-img {
+      transform: scale(1.15);
+      filter: drop-shadow(0 0 5px rgba(25, 238, 226, 0.8));
+    }
+
+    .welcome-slogan-img { 
+      max-width: 180px; 
+      margin-top: auto; 
+      position: relative; 
+      z-index: 2;
+      animation: fadeInUp 0.8s ease 0.6s forwards;
+      opacity: 0;
+      transform: translateY(10px);
+      filter: drop-shadow(0px 4px 10px rgba(25, 238, 226, 0.2));
+      transition: var(--transition);
+    }
+
+    .welcome-slogan-img:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .register {
-      padding: 38px 45px;
-      color: #263d46;
+      padding: 40px 45px;
+      color: #1f333d;
     }
 
-    .register h2 {
-      font-size: 28px;
-      margin-bottom: 7px;
-    }
+    .register h2 { font-size: 22px; margin-bottom: 4px; color: var(--dark); }
+    .subtitle { color: var(--gray); font-size: 12px; margin-bottom: 25px; }
 
-    .subtitle {
-      color: var(--gray);
-      font-size: 14px;
-      margin-bottom: 24px;
-    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 6px;
+    label { 
+      display: block; font-size: 11px; font-weight: bold; margin-bottom: 6px; color: #334e59;
+      transition: var(--transition);
     }
 
     input, select {
       width: 100%;
-      height: 42px;
-      border: 1px solid #d3dadd;
-      border-radius: 7px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 0 12px;
       font-size: 13px;
+      color: #1f333d;
       outline: none;
-      margin-bottom: 14px;
-      background: white;
+      margin-bottom: 15px;
+      background: #f8fafb;
+      font-family: inherit;
+      transition: var(--transition);
     }
 
-    input:focus, select:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(25,238,226,.15);
+    input:focus, select:focus { 
+      border-color: var(--cyan-hover); 
+      background: var(--white); 
+      box-shadow: 0 0 0 4px rgba(25, 238, 226, 0.15);
+      transform: translateY(-1px);
     }
 
-    .terms {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin: 3px 0 18px;
-      font-size: 11px;
-      color: #718087;
-      line-height: 1.4;
-    }
-
-    .terms input {
-      width: 15px;
-      height: 15px;
-      margin: 0;
-      flex-shrink: 0;
-    }
-
-    .terms a {
-      color: #00aaa1;
-    }
+    .terms { display: flex; align-items: flex-start; gap: 10px; margin: 5px 0 20px; font-size: 11px; color: var(--gray); line-height: 1.4; cursor: pointer; }
+    .terms input { width: 16px; height: 16px; margin: 0; flex-shrink: 0; accent-color: var(--cyan-hover); cursor: pointer; transition: var(--transition); }
+    .terms input:checked { transform: scale(1.1); }
+    .terms a { color: var(--cyan-hover); font-weight: bold; }
+    .terms a:hover { text-decoration: underline; }
 
     .btn {
+      width: 100%; height: 44px; 
+      background: var(--cyan); 
+      color: var(--dark);
+      border: 0; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; 
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
       width: 100%;
-      height: 44px;
-      background: var(--cyan);
-      color: #06303a;
-      border: 0;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transition: 0.5s;
     }
 
-    .btn:hover { filter: brightness(.93); }
-
-    .login-link {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 13px;
-      color: var(--gray);
+    .btn:hover::after {
+      left: 100%;
     }
 
-    .login-link a {
-      color: #00aaa1;
-      font-weight: bold;
-      text-decoration: none;
+    .btn:hover { 
+      background: var(--cyan-hover); 
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(25, 238, 226, 0.4);
+    }
+    .btn:active {
+      transform: translateY(0);
     }
 
-    .back {
-      text-align: center;
-      margin-top: 15px;
-      font-size: 12px;
+    .login-link { text-align: center; margin-top: 20px; font-size: 12px; color: var(--gray); }
+    .login-link a { color: var(--cyan-hover); font-weight: bold; transition: var(--transition); }
+    .login-link a:hover { color: var(--dark); }
+    
+    .back-link { text-align: center; margin-top: 12px; font-size: 12px; }
+    .back-link a { color: #74838a; transition: var(--transition); display: inline-block; }
+    .back-link a:hover { color: var(--dark); transform: translateX(-3px); }
+
+    @media (max-width: 800px) {
+      .container { grid-template-columns: 1fr; width: 100%; max-width: 450px; }
+      .welcome { padding: 35px 25px; text-align: center; }
+      .welcome .logo-img { margin: 0 auto 15px; }
+      .welcome-slogan-img { margin: 20px auto 0; } 
+      .feature-item { justify-content: center; text-align: left; }
+      .register { padding: 35px 25px; }
+      body { background-attachment: scroll; animation: none; }
     }
 
-    .back a {
-      color: #53666d;
-      text-decoration: none;
-    }
-
-    @media (max-width: 700px) {
-      .container { grid-template-columns: 1fr; }
-      .welcome { padding: 30px; }
-      .logo { margin-bottom: 25px; }
-      .register { padding: 30px; }
+    @media (max-width: 500px) {
       .row { grid-template-columns: 1fr; gap: 0; }
     }
   </style>
@@ -183,120 +269,103 @@
 <body>
 
   <div class="container">
-
+    
     <section class="welcome">
-      <div class="logo">⌘ RecifeHub</div>
+      <img src="imagens/Logo RecifeHub.png" alt="Logo RecifeHub" class="logo-img">
+      
+      <h1>Crie sua conta<br>no <span>RecifeHub</span></h1>
+      <p>Junte-se à nossa rede de pessoas e instituições que transformam a cidade através de projetos.</p>
+      
+      <div class="features-list">
+        <!-- Item 1: Lupa -->
+        <div class="feature-item">
+          <img src="imagens/lupa-icon.png" alt="Ícone Busca" class="feature-icon-img">
+          <span>Publique e encontre projetos<br>acadêmicos, pessoais e de instituições.</span>
+        </div>
+        
+        <!-- Item 2: Mais (+) -->
+        <div class="feature-item">
+          <img src="imagens/maizinho-icon.png" alt="Ícone Adicionar" class="feature-icon-img">
+          <span>Conecte-se com pessoas e<br>instituições que buscam novas ideias.</span>
+        </div>
+        
+        <!-- Item 3: Pessoas (Colaboração) -->
+        <div class="feature-item">
+          <img src="imagens/colaborar.png" alt="Ícone Colaboração" class="feature-icon-img">
+          <span>Colabore com soluções inovadoras<br>para os desafios da nossa cidade.</span>
+        </div>
+      </div>
 
-      <h1>Faça parte do<br><span>RecifeHub.</span></h1>
-
-      <p>
-        Crie sua conta para publicar projetos,
-        encontrar oportunidades e colaborar com
-        novas ideias para transformar nossa cidade.
-      </p>
+      <img src="imagens/Juntos por uma cidade melhor!.png" alt="Juntos por uma cidade melhor!" class="welcome-slogan-img">
     </section>
 
     <section class="register">
-      <h2>Criar conta</h2>
-      <p class="subtitle">Preencha os dados para começar</p>
+      <h2>Vamos começar!</h2>
+      <p class="subtitle">Preencha os dados abaixo para criar sua conta.</p>
 
       <form onsubmit="cadastrar(event)">
-
-        <div class="row">
-          <div>
-            <label for="nome">Nome completo</label>
-            <input
-              type="text"
-              id="nome"
-              placeholder="Seu nome"
-              required
-            >
-          </div>
-
-          <div>
-            <label for="usuario">Nome de usuário</label>
-            <input
-              type="text"
-              id="usuario"
-              placeholder="Nome de usuário"
-              required
-            >
-          </div>
-        </div>
+        
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Seu nome completo" required autocomplete="name">
 
         <label for="email">E-mail</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="seuemail@exemplo.com"
-          required
-        >
+        <input type="email" id="email" placeholder="seuemail@exemplo.com" required autocomplete="email">
 
         <div class="row">
           <div>
             <label for="senha">Senha</label>
-            <input
-              type="password"
-              id="senha"
-              placeholder="Crie uma senha"
-              minlength="6"
-              required
-            >
+            <input type="password" id="senha" placeholder="Crie uma senha" minlength="6" required autocomplete="new-password">
           </div>
-
           <div>
             <label for="confirmar">Confirmar senha</label>
-            <input
-              type="password"
-              id="confirmar"
-              placeholder="Repita sua senha"
-              minlength="6"
-              required
-            >
+            <input type="password" id="confirmar" placeholder="Repita sua senha" minlength="6" required autocomplete="new-password">
           </div>
         </div>
 
-        <label for="tipo">Tipo de usuário</label>
-        <select id="tipo" required>
-          <option value="">Selecione uma opção</option>
-          <option value="pessoa">Pessoa</option>
-          <option value="estudante">Estudante</option>
-          <option value="pesquisador">Pesquisador</option>
-          <option value="instituicao">Instituição</option>
-        </select>
-
-        <label for="area_conhecimento">Área de conhecimento</label>
-        <select id="area_conhecimento" required>
-          <option value="">Selecione uma área</option>
-          <option value="Tecnologia e Inovação">Tecnologia e Inovação</option>
-          <option value="Educação">Educação</option>
-          <option value="Saúde">Saúde</option>
-          <option value="Meio Ambiente">Meio Ambiente</option>
-          <option value="Cultura e Artes">Cultura e Artes</option>
-          <option value="Desenvolvimento Social">Desenvolvimento Social</option>
-          <option value="Ciência e Pesquisa">Ciência e Pesquisa</option>
-          <option value="Economia e Empreendedorismo">Economia e Empreendedorismo</option>
-          <option value="Mobilidade Urbana">Mobilidade Urbana</option>
-          <option value="Agricultura e Alimentação">Agricultura e Alimentação</option>
-        </select>
+        <div class="row">
+          <div>
+            <label for="tipo">Tipo de usuário</label>
+            <select id="tipo" required>
+              <option value="">Selecione...</option>
+              <option value="pessoa">Pessoa</option>
+              <option value="estudante">Estudante</option>
+              <option value="pesquisador">Pesquisador</option>
+              <option value="instituicao">Instituição</option>
+            </select>
+          </div>
+          <div>
+            <label for="area_conhecimento">Área de conhecimento</label>
+            <select id="area_conhecimento" required>
+              <option value="">Selecione...</option>
+              <option value="Tecnologia e Inovação">Tecnologia e Inovação</option>
+              <option value="Educação">Educação</option>
+              <option value="Saúde">Saúde</option>
+              <option value="Meio Ambiente">Meio Ambiente</option>
+              <option value="Cultura e Artes">Cultura e Artes</option>
+              <option value="Desenvolvimento Social">Desenvolvimento Social</option>
+              <option value="Ciência e Pesquisa">Ciência e Pesquisa</option>
+              <option value="Economia e Empreendedorismo">Economia e Empreendedorismo</option>
+              <option value="Mobilidade Urbana">Mobilidade Urbana</option>
+              <option value="Agricultura e Alimentação">Agricultura e Alimentação</option>
+            </select>
+          </div>
+        </div>
 
         <label class="terms">
           <input type="checkbox" id="termos" required>
           <span>
-            Li e concordo com os
-            <a href="termos-de-uso.html" target="_blank" rel="noopener noreferrer">Termos de Uso do RecifeHub</a>.
+            Li e concordo com os <a href="termos-de-uso.html" target="_blank">Termos de Uso do RecifeHub</a>.
           </span>
         </label>
 
-        <button class="btn" type="submit">Criar minha conta</button>
+        <button class="btn" type="submit">Cadastrar</button>
       </form>
 
       <p class="login-link">
-        Já possui uma conta?
-        <a href="login.html">Entrar</a>
+        Já tem uma conta? <a href="login.html">Faça login</a>
       </p>
-
-      <div class="back">
+      
+      <div class="back-link">
         <a href="index.html">← Voltar para o início</a>
       </div>
     </section>
@@ -304,57 +373,59 @@
   </div>
 
   <script>
-async function cadastrar(event) {
-    event.preventDefault();
+        async function cadastrar(event) {
+        event.preventDefault();
 
-    const nome_completo = document.getElementById("nome").value;
-    const nome_usuario = document.getElementById("usuario").value;
-    const email = document.getElementById("email").value;
-    const senha = document.getElementById("senha").value;
-    const confirmar = document.getElementById("confirmar").value;
-    const tipo_usuario = document.getElementById("tipo").value;
-    const area_conhecimento = document.getElementById("area_conhecimento").value;
+        const nome = document.getElementById("nome").value;
+        const email = document.getElementById("email").value;
+        const senha = document.getElementById("senha").value;
+        const confirmar = document.getElementById("confirmar").value;
+        const tipo = document.getElementById("tipo").value;
+        const area = document.getElementById("area_conhecimento").value;
 
-    // Verifica se as senhas são iguais
-    if (senha !== confirmar) {
-        alert("As senhas não são iguais.");
-        return;
-    }
-
-    try {
-        const resposta = await fetch("https://recifehub-jk11.onrender.com/api/cadastro", {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                nome_completo,
-                nome_usuario,
-                email,
-                senha,
-                tipo_usuario,
-                area_conhecimento
-            })
-        });
-
-        const resultado = await resposta.json();
-
-        if (!resposta.ok) {
-            alert(resultado.erro);
+        if (senha !== confirmar) {
+            alert("As senhas não são iguais.");
             return;
         }
 
-        alert(resultado.mensagem);
+        const btn = document.querySelector('.btn');
+        const textoOriginal = btn.innerHTML;
+        btn.innerHTML = "Carregando...";
+        btn.disabled = true;
 
-        document.querySelector("form").reset();
+        // Usando FormData em vez de JSON para tentar resolver o erro
+        const formData = new FormData();
+        formData.append("nome_completo", nome);
+        formData.append("email", email);
+        formData.append("senha", senha);
+        formData.append("tipo_usuario", tipo);
+        formData.append("area_conhecimento", area);
 
-    } catch (erro) {
-        console.error("Erro:", erro);
-        alert("Não foi possível conectar ao servidor.");
+        try {
+            const resposta = await fetch("https://recifehub-jk11.onrender.com/api/cadastro", {
+                method: "POST",
+                // IMPORTANTE: Não defina o Content-Type, o navegador faz isso sozinho com FormData
+                body: formData
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                alert(resultado.erro || resultado.mensagem || "Erro ao cadastrar.");
+                return;
+            }
+
+            alert(resultado.mensagem || "Cadastro realizado com sucesso!");
+            document.querySelector("form").reset();
+
+        } catch (erro) {
+            console.error("Erro:", erro);
+            alert("Não foi possível conectar ao servidor.");
+        } finally {
+            btn.innerHTML = textoOriginal;
+            btn.disabled = false;
+        }
     }
-}
   </script>
 
 </body>
