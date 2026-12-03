@@ -68,7 +68,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Lado Esquerdo (Escuro) */
+    /* Lado Esquerdo (★) */
     .welcome {
       background: var(--dark);
       color: white;
@@ -273,12 +273,11 @@
       <img src="imagens/Juntos por uma cidade melhor!.png" alt="Juntos por uma cidade melhor!" class="welcome-slogan-img">
     </section>
 
-    <!-- Lado Direito (Login) -->
+    <!-- Lado Direito (🇧🇷) -->
     <section class="login">
       <h2>Entrar</h2>
       <p class="subtitle">Acesse sua conta do RecifeHub</p>
       
-      <!-- Aviso de redirecionamento mantido oculto por padrão -->
       <p id="login-redirect-notice" class="subtitle" hidden style="color: #d97706; font-weight: bold; margin-top: -15px;">
         Entre na sua conta para cadastrar um projeto.
       </p>
@@ -320,7 +319,6 @@
   </div>
 
   <script>
-    // --- INÍCIO DO SEU JAVASCRIPT ORIGINAL ---
     const loginParams = new URLSearchParams(window.location.search);
     const redirectToProject = loginParams.get("redirect") === "projeto.html";
     const projectIdToEdit = loginParams.get("editar");
@@ -339,7 +337,7 @@
         const email = document.getElementById("email").value;
         const senha = document.getElementById("senha").value;
 
-        // --- MUDANÇA APENAS VISUAL NO BOTÃO ---
+        // --- deixando botao bonito ---
         const btn = document.querySelector('.btn');
         const textoOriginal = btn.innerHTML;
         btn.innerHTML = "Entrando...";
@@ -379,13 +377,12 @@
             console.error("Erro:", erro);
             alert("Não foi possível conectar ao servidor.");
         } finally {
-            // Restaura o botão caso dê erro ou o alerta seja fechado
+            // isso aqui restaura o botão caso dê erro ou o alerta seja fechado
             btn.innerHTML = textoOriginal;
             btn.style.opacity = "1";
             btn.disabled = false;
         }
     }
-    // --- FIM DO SEU JAVASCRIPT ORIGINAL ---
   </script>
 
 </body>
