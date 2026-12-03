@@ -308,6 +308,9 @@
         <label for="nome">Nome completo</label>
         <input type="text" id="nome" placeholder="Seu nome completo" required autocomplete="name">
 
+        <label for="nome_usuario">Nome de usuário</label>
+        <input type="text" id="nome_usuario" placeholder="Escolha um nome de usuário" maxlength="50" required autocomplete="username">
+
         <label for="email">E-mail</label>
         <input type="email" id="email" placeholder="seuemail@exemplo.com" required autocomplete="email">
 
@@ -377,6 +380,7 @@
         event.preventDefault();
 
         const nome = document.getElementById("nome").value;
+        const nomeUsuario = document.getElementById("nome_usuario").value.trim();
         const email = document.getElementById("email").value;
         const senha = document.getElementById("senha").value;
         const confirmar = document.getElementById("confirmar").value;
@@ -393,20 +397,26 @@
         btn.innerHTML = "Carregando...";
         btn.disabled = true;
 
-        // Usando FormData em vez de JSON para tentar resolver o erro
-        const formData = new FormData();
-        formData.append("nome_completo", nome);
-        formData.append("email", email);
-        formData.append("senha", senha);
-        formData.append("tipo_usuario", tipo);
-        formData.append("area_conhecimento", area);
-
         try {
             const resposta = await fetch("https://recifehub-jk11.onrender.com/api/cadastro", {
                 method: "POST",
-                // IMPORTANTE: Não defina o Content-Type, o navegador faz isso sozinho com FormData
-                body: formData
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    nome_completo: nome,
+                    nome_usuario: nomeUsuario,
+                    email: email,
+                    senha: senha,
+                    tipo_usuario: tipo,
+                    area_conhecimento: area
+                })
             });
+
+            const contentType = resposta.headers.get("content-type") || "";
+            if (!contentType.includes("application/json")) {
+                throw new Error(`O servidor retornou uma resposta inesperada (HTTP ${resposta.status}).`);
+            }
 
             const resultado = await resposta.json();
 
@@ -420,7 +430,9 @@
 
         } catch (erro) {
             console.error("Erro:", erro);
-            alert("Não foi possível conectar ao servidor.");
+            alert(erro instanceof Error && erro.message.startsWith("O servidor retornou")
+                ? erro.message
+                : "Não foi possível conectar ao servidor.");
         } finally {
             btn.innerHTML = textoOriginal;
             btn.disabled = false;
