@@ -30,7 +30,7 @@
       margin: 0;
     }
 
-    /* ===== CABEÇALHO ===== */
+    /* ===== header ===== */
     header {
       height: 72px;
       background: var(--dark);
@@ -43,7 +43,6 @@
       z-index: 100;
     }
 
-    /* LOGO ALTERADA AQUI */
     .logo { 
       height: 50px; 
       width: auto; 
@@ -69,7 +68,6 @@
       object-fit: cover; cursor: pointer; display: none;
     }
 
-    /* ===== ÁREA DO TOPO ===== */
     .top-wrapper {
       background: var(--white);
       border-bottom: 1px solid var(--border);
@@ -91,7 +89,7 @@
     }
     .btn-create:hover { background: var(--cyan-hover); transform: translateY(-2px); }
 
-    /* ===== BARRA DE FILTROS ===== */
+    /* ===== filtro ===== */
     .filters-wrapper { max-width: 1300px; margin: 0 auto; padding: 20px 40px; width: 100%; }
     
     .filters {
@@ -127,7 +125,7 @@
     
     .project-count { color: var(--gray); font-size: 13px; margin-bottom: 20px; }
 
-    /* ===== CARDS DE PROJETO (IGUAIS AO INDEX, SEM EMOJIS) ===== */
+    /* ===== CARDS DE PROJETO ===== */
     .project-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 
     .project-card {
@@ -152,7 +150,6 @@
     .project-body h3 { font-size: 16px; line-height: 1.3; margin-bottom: 10px; color: var(--dark); font-weight: bold; }
     .project-body p { color: var(--gray); font-size: 12px; line-height: 1.5; margin-bottom: 20px; }
     
-    /* Informações sem os emojis */
     .project-info {
       color: #52666e; font-size: 11px; line-height: 1.6; margin-top: auto;
       padding-top: 15px; border-top: 1px solid #f0f0f0; display: flex; flex-direction: column; gap: 5px;
@@ -163,7 +160,7 @@
 
     .project-empty-state { padding: 30px; border-radius: 8px; background: white; color: var(--gray); text-align: center; border: 1px solid var(--border); }
 
-    /* ===== SIDEBAR ===== */
+    /* ===== eh d ladinho (sidebar)  ===== */
     aside { display: flex; flex-direction: column; gap: 20px; }
 
     .side-card {
@@ -335,7 +332,7 @@
 
         <h2 class="categories-title">Categorias de projetos</h2>
 
-        <!-- Contagens dinâmicas: adicionado data-categoria e número inicial 0 -->
+        <!-- a tal da contagem dinamica -->
         <a class="category" href="fullprojetos.html?categoria=Pesquisa#projetos">
           <img src="imagens/Ícone Minimalista de Capelo de Formatura.png" alt="Ícone Pesquisa" class="cat-icon-img"> 
           Pesquisa <span class="count" data-categoria="Pesquisa">0</span>
@@ -381,7 +378,7 @@
   <script>
     const apiUrl = "https://recifehub-jk11.onrender.com";
     
-    // ===== LOGIN =====
+    // ===== logar =====
     async function atualizarBotoesLogin() {
       try {
         const resposta = await fetch(`${apiUrl}/api/sessao`, { method: "GET", credentials: "include" });
@@ -413,7 +410,7 @@
     }
     atualizarBotoesLogin();
 
-    // ===== PROJETOS =====
+    // ===== projetinhos =====
     const projectCards = document.getElementById("all-project-cards");
     const searchInput = document.getElementById("project-search");
     const cityFilter = document.getElementById("city-filter");
@@ -424,7 +421,7 @@
     const emptyState = document.getElementById("project-empty-state");
     const loadError = document.getElementById("project-load-error");
     
-    // Lista começa vazia e é preenchida pela API
+    // lista começa vazia e é preenchida pela API
     const projects = []; 
 
     const textValue = (value) => typeof value === "string" ? value : "";
@@ -499,7 +496,6 @@
         const details = document.createElement("div");
         details.className = "project-info";
         
-        // Texto limpo, sem emojis
         if (textValue(project.organization).trim()) {
           const org = document.createElement("div");
           org.textContent = project.organization;
