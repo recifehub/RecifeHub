@@ -367,6 +367,12 @@ def verificar_sessao():
     }), 200
 
 
+@app.route("/api/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return jsonify({"mensagem": "Sessão encerrada com sucesso."}), 200
+
+
 @app.route("/api/projetos", methods=["GET"])
 def listar_projetos():
     try:

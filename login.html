@@ -384,6 +384,11 @@
             btn.style.opacity = "1";
             btn.disabled = false;
         }
+        window.location.href = redirectToProject ? destination.href : "index.html";
+
+    } catch (erro) {
+        console.error("Erro:", erro);
+        alert("Não foi possível conectar ao servidor.");
     }
     // --- FIM DO SEU JAVASCRIPT ORIGINAL ---
   </script>
